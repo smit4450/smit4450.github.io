@@ -5,7 +5,7 @@ status: "Active"
 tags: ["Hardware", "Hobby"]
 techStack: ["Anycubic Photon Mono M7", "MSLA Resin", "ELEGOO Mercury Plus 2.0", "AC Infinity CLOUDLINE PRO T4"]
 startDate: "2026-03-25"
-heroImage: "../../assets/Anycubic Photon Mono M7.webp"
+heroImage: "../../assets/resin-3d-printing/Anycubic Photon Mono M7.webp"
 featured: false
 tasks:
   - title: "Purchase Anycubic Photon Mono M7"

@@ -6,7 +6,7 @@ tags: ["Homelab", "Self-Hosted", "Photos"]
 techStack: ["Immich", "TrueNAS SCALE", "Docker", "Python", "Cloudflare Tunnel", "Tailscale"]
 startDate: "2026-03-28"
 featured: false
-heroImage: ../../assets/immich_logo_with_name.png
+heroImage: ../../assets/immich/immich_logo_with_name.png
 tasks:
   - title: "Deploy Immich from TrueNAS app catalog"
     status: "done"

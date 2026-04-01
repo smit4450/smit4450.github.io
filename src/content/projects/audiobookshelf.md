@@ -6,7 +6,7 @@ tags: ["Homelab", "Self-Hosted"]
 techStack: ["Audiobookshelf", "TrueNAS SCALE", "Docker", "Libation", "Cloudflare Tunnel"]
 startDate: "2026-04-01"
 featured: false
-heroImage: ../../assets/audiobookshelf_logo_with_name.png
+heroImage: ../../assets/audiobookshelf/audiobookshelf_logo_with_name.png
 tasks:
   - title: "Deploy Audiobookshelf from TrueNAS app catalog"
     status: "done"

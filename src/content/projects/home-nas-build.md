@@ -7,7 +7,7 @@ techStack: ["Ryzen 5 5600G", "RX 6800 XT", "B550", "DDR4-3600", "Toshiba N300 18
 startDate: "2026-03-01"
 endDate: "2026-03-20"
 featured: false
-heroImage: "../../assets/Toshiba N300 18 TB 3.5 7200 RPM Internal Hard Drive.jpg"
+heroImage: "../../assets/home-nas-build/Toshiba N300 18 TB 3.5 7200 RPM Internal Hard Drive.jpg"
 tasks:
   - title: "Purchase NAS drives (2x Toshiba N300 18TB)"
     status: "done"
@@ -59,7 +59,7 @@ The base system is the existing build:
 |-----------|------|-------|
 | NAS drive × 2 | Toshiba N300 18TB 7200RPM CMR | $368.99 × 2 (Microcenter) |
 
-![Toshiba N300 18TB](../../assets/Toshiba%20N300%2018%20TB%203.5%207200%20RPM%20Internal%20Hard%20Drive.jpg)
+![Toshiba N300 18TB](../../assets/home-nas-build/Toshiba%20N300%2018%20TB%203.5%207200%20RPM%20Internal%20Hard%20Drive.jpg)
 
 ## Storage Layout
 

@@ -6,7 +6,7 @@ tags: ["Homelab", "Self-Hosted", "Media"]
 techStack: ["Jellyfin", "TrueNAS SCALE", "Docker", "VAAPI", "RX 6800 XT", "Python", "TMDB API"]
 startDate: "2026-03-27"
 featured: false
-heroImage: ../../assets/Jellyfin_logo_with_name.png
+heroImage: ../../assets/jellyfin/Jellyfin_logo_with_name.png
 tasks:
   - title: "Deploy Jellyfin from TrueNAS app catalog"
     status: "done"

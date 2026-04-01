@@ -7,7 +7,12 @@
       "Bash(npm run:*)",
       "Bash(npx astro:*)",
       "Bash(node_modules/.bin/astro build:*)",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Bash(mkdir -p home-nas-build new-pc-build truenas-setup jellyfin immich audiobookshelf resin-3d-printing)",
+      "Bash(mv \"AMD Ryzen 5 5600G 3.9 GHz 6-Core Processor.jpg\" home-nas-build/)",
+      "Bash(mv \"MSI B550 GAMING GEN3 ATX AM4 Motherboard.jpg\" home-nas-build/)",
+      "Bash(mv \"G.Skill Ripjaws V 16 GB \\(2 x 8 GB\\) DDR4-3600 CL16 Memory.jpg\" home-nas-build/)",
+      "Bash(mv \"Western Digital Blue SN550 1 TB M.2-2280 PCIe 3.0 X4 NVME Solid State Drive.jpg\" home-nas-build/)"
     ]
   }
 }

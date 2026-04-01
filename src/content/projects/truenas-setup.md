@@ -6,7 +6,7 @@ tags: ["Homelab", "Software", "Self-Hosted"]
 techStack: ["TrueNAS SCALE", "ZFS", "SMB", "Docker", "Tailscale", "Cloudflare Tunnel", "Python", "Robocopy"]
 startDate: "2026-03-20"
 featured: false
-heroImage: ../../assets/TrueNAS_Scale_Logo_with_name.webp
+heroImage: ../../assets/truenas-setup/TrueNAS_Scale_Logo_with_name.webp
 tasks:
   - title: "Create TrueNAS SCALE bootable USB"
     status: "done"
@@ -123,8 +123,8 @@ ZFS is one reason: checksumming, copy-on-write snapshots, and silent data corrup
 
 A major part of this project was recovering data from two Buffalo NAS drives that had been sitting unused for roughly eight years:
 
-![Buffalo LinkStation Duo](../../assets/Buffalo_Linkstation_Duo.jpg)
-![Buffalo TeraStation Home](../../assets/Buffalo_TeraStation.webp)
+![Buffalo LinkStation Duo](../../assets/truenas-setup/Buffalo_Linkstation_Duo.jpg)
+![Buffalo TeraStation Home](../../assets/truenas-setup/Buffalo_TeraStation.webp)
 
 - **Buffalo LinkStation Duo 6TB** — a 6-bay unit that was full
 - **Buffalo TeraStation Home 2TB** (`HS-D2.0TGL/R5`) — also at capacity
