@@ -1,114 +1,158 @@
 ---
 title: "TrueNAS SCALE Setup"
-description: "Software configuration of the home NAS: installing TrueNAS SCALE, configuring a mirrored ZFS pool across two 18TB drives, setting up network shares, and running self-hosted services."
-status: "Planning"
+description: "Software configuration of the home NAS: TrueNAS SCALE installation, ZFS pool, network shares, static IP, Tailscale and Cloudflare remote access, and full Buffalo NAS data migration."
+status: "Active"
 tags: ["Homelab", "Software", "Self-Hosted"]
-techStack: ["TrueNAS SCALE", "ZFS", "SMB", "NFS", "Docker", "VAAPI", "Jellyfin", "Linux"]
-startDate: "2026-04-01"
+techStack: ["TrueNAS SCALE", "ZFS", "SMB", "Docker", "Tailscale", "Cloudflare Tunnel", "Python", "Robocopy"]
+startDate: "2026-03-20"
 featured: false
+heroImage: ../../assets/TrueNAS_Scale_Logo_with_name.webp
 tasks:
   - title: "Create TrueNAS SCALE bootable USB"
-    status: "todo"
+    status: "done"
     priority: "high"
   - title: "Install TrueNAS SCALE to NVMe boot drive"
-    status: "todo"
+    status: "done"
     priority: "high"
   - title: "Configure mirrored ZFS pool (2x 18TB N300)"
-    status: "todo"
+    status: "done"
     priority: "high"
   - title: "Create datasets with appropriate record sizes"
-    status: "todo"
+    status: "done"
     priority: "high"
   - title: "Configure SMB shares for Windows access"
-    status: "todo"
+    status: "done"
     priority: "high"
   - title: "Set up user accounts and permissions"
-    status: "todo"
+    status: "done"
+    priority: "high"
+  - title: "Set static IP address"
+    status: "done"
     priority: "high"
   - title: "Configure automatic SMART tests and ZFS scrubs"
-    status: "todo"
-    priority: "medium"
-  - title: "Set up UPS monitoring (if applicable)"
-    status: "todo"
+    status: "done"
     priority: "medium"
   - title: "Configure email alerts for pool health"
+    status: "done"
+    priority: "medium"
+  - title: "Install Tailscale for remote administration"
+    status: "done"
+    priority: "high"
+  - title: "Set up Cloudflare tunnels (cloudflared)"
+    status: "done"
+    priority: "high"
+  - title: "Configure public subdomains for each service"
+    status: "done"
+    priority: "high"
+  - title: "Recover and access data from old Buffalo NAS drives"
+    status: "done"
+    priority: "high"
+  - title: "Robocopy all Buffalo data to /tank/buffalo"
+    status: "done"
+    priority: "high"
+  - title: "Reorganize and rename media for Jellyfin"
+    status: "done"
+    priority: "high"
+  - title: "Import family photos and videos into Immich"
+    status: "done"
+    priority: "high"
+  - title: "Set up UPS monitoring"
     status: "todo"
     priority: "medium"
-  - title: "Install Jellyfin and configure library"
-    status: "todo"
-    priority: "medium"
-  - title: "Enable VAAPI GPU transcoding for Jellyfin (RX 6800 XT)"
-    status: "todo"
-    priority: "medium"
-  - title: "Deploy remaining self-hosted apps (Tailscale, etc.)"
-    status: "todo"
-    priority: "low"
-  - title: "Document backup strategy (3-2-1)"
+  - title: "Implement offsite backup (Backblaze B2)"
     status: "todo"
     priority: "medium"
 milestones:
   - title: "TrueNAS installed and web UI accessible"
-    completed: false
+    completed: true
   - title: "ZFS pool healthy and shares reachable from network"
-    completed: false
+    completed: true
+  - title: "Remote access configured (Tailscale + Cloudflare)"
+    completed: true
+  - title: "Buffalo NAS data fully migrated"
+    completed: true
+  - title: "All services live with public tunnel access"
+    completed: true
   - title: "Monitoring and alerts configured"
-    completed: false
-  - title: "First backup cycle completed"
+    completed: true
+  - title: "Offsite backup implemented"
     completed: false
 ---
 
-The software side of the home NAS project. Once the [Home NAS Build](/projects/home-nas-build/) has the hardware ready, this project covers everything from the TrueNAS SCALE installation through ongoing maintenance setup.
+The software side of the home NAS project. The [Home NAS Build](/projects/home-nas-build/) covers the hardware; this picks up from first boot through ongoing maintenance.
 
-## Why TrueNAS SCALE?
+## Initial Setup
 
-TrueNAS SCALE (the Linux-based variant) is chosen over TrueNAS CORE (FreeBSD) for two reasons:
+TrueNAS SCALE installed cleanly onto the WD Blue SN550 NVMe. After confirming the web UI was accessible, the first priority was setting a static IP — DHCP means the dashboard address can change after a reboot, which gets annoying fast.
 
-1. **Docker/App support** — SCALE runs Docker containers natively, making it easy to add self-hosted services (media server, Tailscale, etc.) without a separate VM or machine
-2. **Active development** — iXsystems has been moving focus to SCALE; CORE is in maintenance mode
+The ZFS mirror pool came up without issues. Both 18TB N300 drives were recognized immediately and the pool configuration was straightforward through the UI.
 
-The ZFS filesystem is the core reason for TrueNAS over a simpler Samba setup: checksumming, copy-on-write snapshots, and the ability to detect silent data corruption are critical for long-term storage integrity.
-
-## Storage Design
+## Storage Layout
 
 ```
 Pool: tank (mirror)
-├── /tank/media          — video files, record size: 1M
-├── /tank/documents      — documents and backups, record size: 128K (default)
-└── /tank/timemachine    — macOS Time Machine target (if applicable)
+├── /tank/media
+│   ├── movies
+│   └── shows
+├── /tank/photos        — Immich library
+├── /tank/audiobooks    — Audiobookshelf library
+└── /tank/buffalo       — raw clone of both old Buffalo NAS drives
 ```
 
-ZFS record size tuning matters: large sequential files (video) benefit from 1MB record size; small random-access files (databases, general documents) should stay at the 128KB default.
+## Network and Remote Access
+
+Two layers of remote access are in place, serving different purposes.
+
+**Tailscale** is installed for direct access to the TrueNAS dashboard and anything that doesn't work well through a public tunnel. It handles administrative tasks — managing datasets, checking pool health, reviewing logs — and serves as the fallback for bandwidth-heavy operations. No port forwarding required.
+
+**Cloudflare Tunnel** (`cloudflared`) exposes the three self-hosted services publicly via subdomains under `harrisonsmith.me`:
+
+- `jellyfin.harrisonsmith.me`
+- `immich.harrisonsmith.me`
+- `audiobookshelf.harrisonsmith.me`
+
+The TrueNAS dashboard is not exposed through Cloudflare — administration stays Tailscale-only. Each service uses its own native authentication, which keeps things simpler than adding a Cloudflare Access layer in front of everything. The tradeoff is that each app manages its own security, but all three handle this adequately.
+
+Cloudflare tunnels have a connection timeout that becomes a problem for large file uploads. The Immich project ran into this when uploading iPhone videos — see the [Immich project page](/projects/immich/) for the full details and the Tailscale workaround.
+
+## Why TrueNAS SCALE?
+
+ZFS is one reason: checksumming, copy-on-write snapshots, and silent data corruption detection matter for long-term storage. But the app ecosystem and web UI were the main reasons to go with TrueNAS over a bare Debian + Samba setup. Deploying Jellyfin or Immich takes minutes from the catalog rather than an afternoon of Docker compose debugging.
+
+## Buffalo NAS Migration
+
+A major part of this project was recovering data from two Buffalo NAS drives that had been sitting unused for roughly eight years:
+
+![Buffalo LinkStation Duo](../../assets/Buffalo_Linkstation_Duo.jpg)
+![Buffalo TeraStation Home](../../assets/Buffalo_TeraStation.webp)
+
+- **Buffalo LinkStation Duo 6TB** — a 6-bay unit that was full
+- **Buffalo TeraStation Home 2TB** (`HS-D2.0TGL/R5`) — also at capacity
+
+Both admin passwords were unknown and had to be reset through the hardware recovery process. Getting Windows to connect to the older TeraStation was its own obstacle: it only supports SMB1, which Windows disables by default. Had to re-enable SMB1 specifically for that connection.
+
+Once both drives were accessible, `robocopy` cloned the full contents of each to `/tank/buffalo`. The transfer ran for many hours. The drives contained:
+
+- Terabytes of movies and TV shows
+- Years of family photos and videos
+- Backups of old computers, many of which also contained photo libraries
+
+From `/tank/buffalo`, the media went to `/tank/media` and the photos went through the Immich import pipeline. See the [Jellyfin](/projects/jellyfin/) and [Immich](/projects/immich/) pages for how each of those was handled.
 
 ## Self-Hosted Services
 
-**Planned:**
+| Service | URL | Purpose |
+|---------|-----|---------|
+| [Jellyfin](/projects/jellyfin/) | `jellyfin.harrisonsmith.me` | Media server with GPU transcoding |
+| [Immich](/projects/immich/) | `immich.harrisonsmith.me` | Photo and video library |
+| [Audiobookshelf](/projects/audiobookshelf/) | `audiobookshelf.harrisonsmith.me` | Audiobook server |
 
-- **Jellyfin** — media server for local (and remote via Tailscale) video streaming. The RX 6800 XT stays in the NAS specifically for this: VAAPI hardware transcoding on RDNA 2 is well-supported on Linux and handles simultaneous 1080p remuxes without breaking a sweat. Without it, the 5600G's iGPU would become a bottleneck quickly.
-- **Tailscale** — zero-config VPN for remote access without port forwarding. Pairs with Jellyfin for access outside the home network.
+## Backup Strategy (Pending)
 
-**Under consideration:**
-
-- **Miniflux** — self-hosted RSS reader
-- **Vaultwarden** — self-hosted Bitwarden-compatible password manager
-
-Core NAS functionality (pool, shares, monitoring) takes priority before any apps are deployed.
-
-## GPU Transcoding Setup
-
-The RX 6800 XT is retained in the NAS hardware specifically for hardware-accelerated transcoding. On TrueNAS SCALE, this requires passing the GPU device into the Jellyfin Docker container:
-
-- TrueNAS SCALE exposes `/dev/dri/renderD128` (the VAAPI render node) for AMD GPUs
-- The Jellyfin container needs the device mapped and the `render` group GID matched
-- In TrueNAS SCALE's app configuration, this is done via the "GPU Configuration" section when deploying the Jellyfin app from the catalog, or manually via the Docker compose equivalent
-
-The RX 6800 XT (RDNA 2) supports HEVC, H.264, AV1 decode, and H.264/HEVC encode via VAAPI — sufficient to handle transcoding for any realistic home media library.
-
-## Backup Strategy (3-2-1)
-
-The NAS itself is not a backup — it's primary storage. A proper 3-2-1 backup plan is required:
+The NAS is primary storage, not a backup. A 3-2-1 backup strategy is still being evaluated:
 
 - **3 copies** of important data
 - **2 different media types**
 - **1 offsite copy**
 
-Options being evaluated: Backblaze B2 (cheap object storage) for offsite cloud backup via TrueNAS's built-in cloud sync tasks.
+Backblaze B2 is the leading option for offsite cloud backup via TrueNAS's built-in cloud sync tasks.

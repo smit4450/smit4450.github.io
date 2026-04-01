@@ -7,6 +7,7 @@ techStack: ["Ryzen 5 5600G", "RX 6800 XT", "B550", "DDR4-3600", "Toshiba N300 18
 startDate: "2026-03-01"
 endDate: "2026-03-20"
 featured: false
+heroImage: "../../assets/Toshiba N300 18 TB 3.5 7200 RPM Internal Hard Drive.jpg"
 tasks:
   - title: "Purchase NAS drives (2x Toshiba N300 18TB)"
     status: "done"
@@ -36,7 +37,7 @@ milestones:
     completed: true
 ---
 
-The old Ryzen 5 5600G desktop repurposed as a home NAS. The B550 board's six SATA ports make it well-suited for drive expansion, and the 5600G's low idle power draw keeps it economical to run 24/7.
+I decided to repurpose my old gaming PC as a home NAS. This opens the door to lots of selfhosting projects like a media server and file storage. The B550 board's six SATA ports make it well-suited for drive expansion, and the 5600G's low idle power draw keeps it economical to run 24/7.
 
 ## Hardware
 
@@ -58,7 +59,7 @@ The base system is the existing build:
 |-----------|------|-------|
 | NAS drive × 2 | Toshiba N300 18TB 7200RPM CMR | $368.99 × 2 (Microcenter) |
 
-The Seagate IronWolf 12TB drives on the original PCPartPicker list were out of stock at Best Buy. The Toshiba N300 18TB was in stock at Microcenter and is a well-regarded CMR NAS drive — the extra capacity at similar price-per-TB was an easy upgrade.
+![Toshiba N300 18TB](../../assets/Toshiba%20N300%2018%20TB%203.5%207200%20RPM%20Internal%20Hard%20Drive.jpg)
 
 ## Storage Layout
 
@@ -69,10 +70,6 @@ The two 18TB drives will be configured as a **mirrored ZFS pool** (RAID-1 equiva
 - No RAID-Z1 striping risk with only two drives
 
 The WD Blue SN550 (1TB NVMe) serves as the TrueNAS OS/boot drive and ZFS metadata/cache.
-
-## Why Not a Dedicated NAS Device?
-
-Purpose-built NAS units (Synology, QNAP) are convenient but expensive for the storage capacity needed. Repurposing the existing PC keeps the cost to just the drives ($738 total), reuses hardware that would otherwise sit idle, and gives full control over the software stack — particularly important for running TrueNAS SCALE and potentially Docker containers alongside the NAS.
 
 ## RX 6800 XT — Staying for GPU Transcoding
 

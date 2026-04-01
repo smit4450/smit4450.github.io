@@ -7,6 +7,7 @@ techStack: ["Ryzen 7 7800X3D", "RX 9070 XT", "DDR5-6000", "B650E", "PCIe 5.0", "
 startDate: "2026-01-01"
 endDate: "2026-03-15"
 featured: true
+heroImage: "../../assets/Sapphire NITRO+ Radeon RX 9070 XT 16 GB Video Card.jpg"
 tasks:
   - title: "Finalize parts list"
     status: "done"
