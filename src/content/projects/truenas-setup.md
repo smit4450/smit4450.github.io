@@ -93,9 +93,9 @@ The ZFS mirror pool came up without issues. Both 18TB N300 drives were recognize
 Pool: tank (mirror)
 ├── /tank/media
 │   ├── movies
-│   └── shows
+│   ├── shows
+│   └── audiobooks    — Audiobookshelf library
 ├── /tank/photos        — Immich library
-├── /tank/audiobooks    — Audiobookshelf library
 └── /tank/buffalo       — raw clone of both old Buffalo NAS drives
 ```
 
