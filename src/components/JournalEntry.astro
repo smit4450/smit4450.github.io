@@ -1,0 +1,68 @@
+---
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	date: Date;
+	title: string;
+	summary?: string;
+}
+
+const { date, title, summary } = Astro.props;
+---
+
+<article class="journal-entry">
+	<header class="entry-header">
+		<span class="entry-date"><FormattedDate date={date} /></span>
+		<h3 class="entry-title">{title}</h3>
+		{summary && <p class="entry-summary">{summary}</p>}
+	</header>
+	<div class="entry-body">
+		<slot />
+	</div>
+</article>
+
+<style>
+	.journal-entry {
+		border-left: 3px solid var(--accent);
+		padding-left: 1.25rem;
+		margin-bottom: 2.5rem;
+	}
+
+	.entry-header {
+		margin-bottom: 0.75rem;
+	}
+
+	.entry-date {
+		font-size: 0.8rem;
+		color: rgb(var(--gray));
+		display: block;
+		margin-bottom: 0.2rem;
+	}
+
+	.entry-title {
+		margin: 0 0 0.25rem;
+		font-size: 1.15rem;
+		color: rgb(var(--gray-dark));
+	}
+
+	.entry-summary {
+		margin: 0;
+		font-size: 0.9rem;
+		color: rgb(var(--gray));
+		font-style: italic;
+	}
+
+	.entry-body :global(h2),
+	.entry-body :global(h3) {
+		font-size: 1rem;
+		margin-top: 1.25rem;
+	}
+
+	.entry-body :global(p) {
+		font-size: 0.95rem;
+	}
+
+	.entry-body :global(table) {
+		font-size: 0.88rem;
+	}
+</style>

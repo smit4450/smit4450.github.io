@@ -1,0 +1,36 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import ProjectPost from '../../layouts/ProjectPost.astro';
+
+export async function getStaticPaths() {
+	const projects = await getCollection('projects');
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: { project },
+	}));
+}
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+
+const allUpdates = await getCollection('projectUpdates');
+const updates = allUpdates
+	.filter((u) => u.data.projectId === project.id)
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const renderedUpdates = await Promise.all(
+	updates.map(async (u) => ({
+		data: u.data,
+		Content: (await render(u)).Content,
+	}))
+);
+
+const { Content } = await render(project);
+---
+
+<ProjectPost project={project} updates={renderedUpdates}>
+	<Content />
+</ProjectPost>

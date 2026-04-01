@@ -1,0 +1,111 @@
+---
+interface Task {
+	title: string;
+	status: 'todo' | 'in-progress' | 'done';
+	priority?: 'low' | 'medium' | 'high';
+}
+
+interface Props {
+	tasks: Task[];
+}
+
+const { tasks } = Astro.props;
+
+const inProgress = tasks.filter((t) => t.status === 'in-progress');
+const todo = tasks.filter((t) => t.status === 'todo');
+const done = tasks.filter((t) => t.status === 'done');
+
+const statusIcon: Record<Task['status'], string> = {
+	'in-progress': '◐',
+	todo: '○',
+	done: '●',
+};
+---
+
+<ul class="task-list">
+	{
+		[...inProgress, ...todo, ...done].map((task) => (
+			<li class={`task task--${task.status}`}>
+				<span class="task-icon" aria-hidden="true">
+					{statusIcon[task.status]}
+				</span>
+				<span class="task-title">{task.title}</span>
+				{task.priority && (
+					<span class="priority-badge" data-priority={task.priority}>
+						{task.priority}
+					</span>
+				)}
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.task-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.task {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		font-size: 0.95rem;
+	}
+
+	.task-icon {
+		font-size: 0.8rem;
+		flex-shrink: 0;
+		width: 1rem;
+		text-align: center;
+	}
+
+	.task--done .task-icon {
+		color: #059669;
+	}
+
+	.task--in-progress .task-icon {
+		color: var(--accent);
+	}
+
+	.task--todo .task-icon {
+		color: rgb(var(--gray));
+	}
+
+	.task-title {
+		flex: 1;
+	}
+
+	.task--done .task-title {
+		text-decoration: line-through;
+		color: rgb(var(--gray));
+	}
+
+	.priority-badge {
+		font-size: 0.7rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		padding: 0.1em 0.5em;
+		border-radius: 999px;
+	}
+
+	[data-priority='high'] {
+		background: #fee2e2;
+		color: #991b1b;
+	}
+
+	[data-priority='medium'] {
+		background: #fef3c7;
+		color: #92400e;
+	}
+
+	[data-priority='low'] {
+		background: rgb(var(--gray-light));
+		color: rgb(var(--gray-dark));
+	}
+</style>

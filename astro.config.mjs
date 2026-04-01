@@ -8,4 +8,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
 	site: 'https://smit4450.github.io',
 	integrations: [mdx(), sitemap()],
+	redirects: {
+		'/blog': '/projects',
+	},
 });
