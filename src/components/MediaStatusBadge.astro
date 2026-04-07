@@ -9,6 +9,7 @@ const { status } = Astro.props;
 
 const labels: Record<MediaStatus, string> = {
 	current: 'Current',
+	'caught-up': 'Caught Up',
 	completed: 'Completed',
 	backlog: 'Backlog',
 };
@@ -30,6 +31,11 @@ const labels: Record<MediaStatus, string> = {
 	[data-status='current'] {
 		background: #d1fae5;
 		color: #065f46;
+	}
+
+	[data-status='caught-up'] {
+		background: #e0f2fe;
+		color: #075985;
 	}
 
 	[data-status='completed'] {

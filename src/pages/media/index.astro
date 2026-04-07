@@ -59,6 +59,7 @@ function byStatus(entries: EnrichedEntry[], status: string) {
 				const entries = mediaData[tab.id] as EnrichedEntry[];
 				const type = typeMap[tab.id];
 				const current   = byStatus(entries, 'current');
+				const caughtUp  = byStatus(entries, 'caught-up');
 				const completed = byStatus(entries, 'completed');
 				const backlog   = byStatus(entries, 'backlog');
 
@@ -77,6 +78,18 @@ function byStatus(entries: EnrichedEntry[], status: string) {
 								</h2>
 								<div class="media-grid">
 									{current.map((entry) => <MediaCard entry={entry} type={type} />)}
+								</div>
+							</section>
+						)}
+
+						{caughtUp.length > 0 && (
+							<section class="status-section">
+								<h2 class="section-heading">
+									<span class="section-dot section-dot--caught-up" aria-hidden="true"></span>
+									Caught Up
+								</h2>
+								<div class="media-grid">
+									{caughtUp.map((entry) => <MediaCard entry={entry} type={type} />)}
 								</div>
 							</section>
 						)}
@@ -226,6 +239,7 @@ function byStatus(entries: EnrichedEntry[], status: string) {
 	}
 
 	.section-dot--current   { background: #059669; }
+	.section-dot--caught-up { background: #0284c7; }
 	.section-dot--completed { background: rgb(var(--gray)); }
 	.section-dot--backlog   { background: #7c3aed; }
 

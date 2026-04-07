@@ -3,7 +3,7 @@ import rawData from '../data/media.json';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-export type MediaStatus = 'completed' | 'current' | 'backlog';
+export type MediaStatus = 'completed' | 'current' | 'caught-up' | 'backlog';
 export type ChallengeStatus = 'planned' | 'in-progress' | 'completed';
 export type MediaType = 'book' | 'movie' | 'show' | 'game';
 
@@ -67,6 +67,7 @@ const MovieSchema = BaseEntrySchema.extend({
 });
 
 const ShowSchema = BaseEntrySchema.extend({
+	status: z.enum(['completed', 'current', 'caught-up', 'backlog']),
 	tmdbId: z.number().optional(),
 	currentSeason: z.number().optional(),
 	currentEpisode: z.number().optional(),

@@ -15,8 +15,10 @@ const metaLine: string | null = (() => {
 	if (type === 'book' && entry.author) return entry.author;
 	if (type === 'game' && entry.platform) return entry.platform;
 	if (type === 'show' && entry.currentSeason != null) {
+		const s = `S${String(entry.currentSeason).padStart(2, '0')}`;
+		if (entry.status === 'caught-up') return `Through ${s}`;
 		const ep = entry.currentEpisode != null ? `E${String(entry.currentEpisode).padStart(2, '0')}` : '';
-		return `S${String(entry.currentSeason).padStart(2, '0')}${ep}`;
+		return `${s}${ep}`;
 	}
 	return null;
 })();
