@@ -87,6 +87,26 @@ const MediaFileSchema = z.object({
 
 // ─── API Fetch Helpers ────────────────────────────────────────────────────────
 
+// Process an array in parallel batches to avoid rate limits.
+// batchSize: concurrent requests per batch; delayMs: pause between batches.
+async function batchedMap<T, U>(
+	items: T[],
+	fn: (item: T) => Promise<U>,
+	batchSize = 10,
+	delayMs = 500
+): Promise<U[]> {
+	const results: U[] = [];
+	for (let i = 0; i < items.length; i += batchSize) {
+		const batch = items.slice(i, i + batchSize);
+		const batchResults = await Promise.all(batch.map(fn));
+		results.push(...batchResults);
+		if (i + batchSize < items.length) {
+			await new Promise((r) => setTimeout(r, delayMs));
+		}
+	}
+	return results;
+}
+
 async function fetchWithFallback<T>(
 	url: string,
 	transform: (json: unknown) => T,
@@ -318,9 +338,10 @@ export async function loadMediaData(): Promise<EnrichedMediaData> {
 		}
 	}
 
-	// Books — no key needed
-	const books: EnrichedEntry[] = await Promise.all(
-		data.books.map(async (b) => {
+	// Books — batched to respect Open Library's rate limit (100 req / 5 min)
+	const books: EnrichedEntry[] = await batchedMap(
+		data.books,
+		async (b) => {
 			const { coverUrl, description } = await fetchBookCover(b.isbn, b.openLibraryId ?? undefined, b.title);
 			return {
 				title: b.title,
@@ -333,7 +354,9 @@ export async function loadMediaData(): Promise<EnrichedMediaData> {
 				challenges: b.challenges,
 				author: b.author,
 			};
-		})
+		},
+		10,  // 10 concurrent requests per batch
+		600  // 600ms between batches (~100 req / 60s, well under the limit)
 	);
 
 	// Movies + Shows — share TMDB key, fetch in parallel

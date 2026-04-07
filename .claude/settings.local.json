@@ -22,7 +22,8 @@
       "WebFetch(domain:developer.themoviedb.org)",
       "WebFetch(domain:api-docs.igdb.com)",
       "WebFetch(domain:developers.google.com)",
-      "WebFetch(domain:isbndb.com)"
+      "WebFetch(domain:isbndb.com)",
+      "Bash(node -e ':*)"
     ]
   }
 }

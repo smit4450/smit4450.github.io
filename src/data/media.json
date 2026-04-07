@@ -1,10 +1,1236 @@
 {
   "books": [
     {
-      "title": "Project Hail Mary",
-      "author": "Andy Weir",
+      "title": "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones",
+      "author": "James Clear",
       "status": "backlog",
-      "isbn": "9780593135204",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Sapiens: A Brief History of Humankind",
+      "author": "Yuval Noah Harari",
+      "status": "current",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A Memory of Light",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9780765325952",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Fourth Wing",
+      "author": "Rebecca Yarros",
+      "status": "backlog",
+      "isbn": "9781649374042",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Equus (Penguin Plays)",
+      "author": "Peter Shaffer",
+      "status": "completed",
+      "isbn": "9780140260700",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Road",
+      "author": "Cormac McCarthy",
+      "status": "completed",
+      "isbn": "9780307265432",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Life of Pi",
+      "author": "Yann Martel",
+      "status": "backlog",
+      "isbn": "9780770430078",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Alchemist",
+      "author": "Paulo Coelho",
+      "status": "completed",
+      "isbn": "9780062315007",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The 5th Wave",
+      "author": "Rick Yancey",
+      "status": "backlog",
+      "isbn": "9780399162411",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Holes",
+      "author": "Louis Sachar",
+      "status": "completed",
+      "isbn": "9780439244190",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Ballad of Songbirds and Snakes",
+      "author": "Suzanne Collins",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Glass Sword",
+      "author": "Victoria Aveyard",
+      "status": "backlog",
+      "isbn": "9780062310668",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "War Storm",
+      "author": "Victoria Aveyard",
+      "status": "backlog",
+      "isbn": "9780062422996",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "King's Cage",
+      "author": "Victoria Aveyard",
+      "status": "backlog",
+      "isbn": "9786023852864",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Red Queen",
+      "author": "Victoria Aveyard",
+      "status": "completed",
+      "isbn": "9780062310637",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Last Unicorn",
+      "author": "Peter S. Beagle",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Norse Mythology",
+      "author": "Neil Gaiman",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Jade City",
+      "author": "Fonda Lee",
+      "status": "completed",
+      "isbn": "9780316440882",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Fantastic Beasts and Where to Find Them",
+      "author": "Newt Scamander",
+      "status": "completed",
+      "isbn": "9780439321600",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Equal Rites",
+      "author": "Terry Pratchett",
+      "status": "backlog",
+      "isbn": "9780060855901",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Artemis Fowl",
+      "author": "Eoin Colfer",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Son of Neptune",
+      "author": "Rick Riordan",
+      "status": "completed",
+      "isbn": "9781423140597",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Mort",
+      "author": "Terry Pratchett",
+      "status": "backlog",
+      "isbn": "9780061020681",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Blood of Elves",
+      "author": "Andrzej Sapkowski",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The City of Brass",
+      "author": "S.A. Chakraborty",
+      "status": "backlog",
+      "isbn": "9780062678102",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Lost Hero",
+      "author": "Rick Riordan",
+      "status": "completed",
+      "isbn": "9781423113393",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Miss Peregrine's Home for Peculiar Children",
+      "author": "Ransom Riggs",
+      "status": "completed",
+      "isbn": "9781594744761",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Silmarillion",
+      "author": "J.R.R. Tolkien",
+      "status": "backlog",
+      "isbn": "9780618391110",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Priory of the Orange Tree",
+      "author": "Samantha Shannon",
+      "status": "backlog",
+      "isbn": "9781408883457",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A Wizard of Earthsea",
+      "author": "Ursula K. Le Guin",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Lost Stories",
+      "author": "John Flanagan",
+      "status": "completed",
+      "isbn": "9780399256189",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Emperor of Nihon-Ja",
+      "author": "John Flanagan",
+      "status": "completed",
+      "isbn": "9781741664485",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Halt's Peril",
+      "author": "John Flanagan",
+      "status": "completed",
+      "isbn": "9781741663020",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Kings of Clonmel",
+      "author": "John Flanagan",
+      "status": "completed",
+      "isbn": "9781741663013",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Erak's Ransom",
+      "author": "John Flanagan",
+      "status": "completed",
+      "isbn": "9781741662092",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Siege of Macindaw",
+      "author": "John Flanagan",
+      "status": "completed",
+      "isbn": "9781741661347",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Sorcerer in the North",
+      "author": "John Flanagan",
+      "status": "completed",
+      "isbn": "9781741661286",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Battle for Skandia",
+      "author": "John Flanagan",
+      "status": "completed",
+      "isbn": "9780399244575",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Icebound Land",
+      "author": "John Flanagan",
+      "status": "completed",
+      "isbn": "9780399244568",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Burning Bridge",
+      "author": "John Flanagan",
+      "status": "completed",
+      "isbn": "9780399244551",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Ruins of Gorlan",
+      "author": "John Flanagan",
+      "status": "completed",
+      "isbn": "9780142406632",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Titan’s Curse",
+      "author": "Rick Riordan",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Lies of Locke Lamora",
+      "author": "Scott Lynch",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Neverwhere",
+      "author": "Neil Gaiman",
+      "status": "backlog",
+      "isbn": "9780060557812",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Poppy War",
+      "author": "R.F. Kuang",
+      "status": "backlog",
+      "isbn": "9780062662590",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Stardust",
+      "author": "Neil Gaiman",
+      "status": "completed",
+      "isbn": "9780061142024",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Sea of Monsters",
+      "author": "Rick Riordan",
+      "status": "completed",
+      "isbn": "9780120000319",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A Darker Shade of Magic",
+      "author": "V.E. Schwab",
+      "status": "backlog",
+      "isbn": "9780765376459",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "American Gods: Tenth Anniversary",
+      "author": "Neil Gaiman",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "City of Bones",
+      "author": "Cassandra Clare",
+      "status": "backlog",
+      "isbn": "9781416914280",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Golden Compass",
+      "author": "Philip Pullman",
+      "status": "backlog",
+      "isbn": "9780679879244",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Shadow and Bone",
+      "author": "Leigh Bardugo",
+      "status": "backlog",
+      "isbn": "9780805094596",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Lightning Thief",
+      "author": "Rick Riordan",
+      "status": "completed",
+      "isbn": "9781368098168",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Six of Crows",
+      "author": "Leigh Bardugo",
+      "status": "backlog",
+      "isbn": "9781627792127",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A Game of Thrones",
+      "author": "George R.R. Martin",
+      "status": "backlog",
+      "isbn": "9780553588484",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Leviathan Wakes",
+      "author": "James S.A. Corey",
+      "status": "backlog",
+      "isbn": "9781841499888",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Gleanings (Arc of a Scythe)",
+      "author": "Neal Shusterman",
+      "status": "backlog",
+      "isbn": "9781534499973",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Toll",
+      "author": "Neal Shusterman",
+      "status": "backlog",
+      "isbn": "9781481497060",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Thunderhead",
+      "author": "Neal Shusterman",
+      "status": "completed",
+      "isbn": "9781442472457",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Scythe",
+      "author": "Neal Shusterman",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Skyward",
+      "author": "Brandon Sanderson",
+      "status": "backlog",
+      "isbn": "9781473217850",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Children of Dune",
+      "author": "Frank Herbert",
+      "status": "backlog",
+      "isbn": "9780593098240",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Cinder",
+      "author": "Marissa Meyer",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The War of the Worlds",
+      "author": "H.G. Wells",
+      "status": "completed",
+      "isbn": "9780375759239",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Dune Messiah",
+      "author": "Frank Herbert",
+      "status": "backlog",
+      "isbn": "9780593098233",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Time Machine",
+      "author": "H.G. Wells",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Ready Player One",
+      "author": "Ernest Cline",
+      "status": "backlog",
+      "isbn": "9780307887436",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Academ's Fury",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780441013401",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Allomancer Jak and the Pits of Eltania",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Good Omens: The Nice and Accurate Prophecies of Agnes Nutter, Witch",
+      "author": "Terry Pratchett",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Graveyard Book",
+      "author": "Neil Gaiman",
+      "status": "completed",
+      "isbn": "9780060530921",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Narrative of the Life of Frederick Douglass",
+      "author": "Frederick Douglass",
+      "status": "completed",
+      "isbn": "9781580495769",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Where the Wild Things Are",
+      "author": "Maurice Sendak",
+      "status": "completed",
+      "isbn": "9780099408390",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Ender’s Game",
+      "author": "Orson Scott Card",
+      "status": "backlog",
+      "isbn": "9780812550702",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Man in the Iron Mask",
+      "author": "Alexandre Dumas",
+      "status": "completed",
+      "isbn": "9780140439243",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Strange Case of Dr. Jekyll and Mr. Hyde and Other Tales of Terror",
+      "author": "Robert Louis Stevenson",
+      "status": "completed",
+      "isbn": "9780141439730",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Jungle Book",
+      "author": "Rudyard Kipling",
+      "status": "completed",
+      "isbn": "9780812504699",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Prince and the Pauper",
+      "author": "Mark Twain",
+      "status": "completed",
+      "isbn": "9780451528353",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Heidi",
+      "author": "Johanna Spyri",
+      "status": "completed",
+      "isbn": "9780753454947",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Journey to the Center of the Earth",
+      "author": "Jules Verne",
+      "status": "completed",
+      "isbn": "9780553213973",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Book Thief",
+      "author": "Markus Zusak",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Black Beauty",
+      "author": "Anna Sewell",
+      "status": "completed",
+      "isbn": "9780439228909",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Beloved",
+      "author": "Toni Morrison",
+      "status": "completed",
+      "isbn": "9781400033416",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Twenty Thousand Leagues Under the Sea",
+      "author": "Jules Verne",
+      "status": "completed",
+      "isbn": "9780760728505",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Inferno",
+      "author": "Dante Alighieri",
+      "status": "backlog",
+      "isbn": "9780812970067",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Around the World in Eighty Days",
+      "author": "Jules Verne",
+      "status": "completed",
+      "isbn": "9780140449068",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Giver",
+      "author": "Lois Lowry",
+      "status": "completed",
+      "isbn": "9780385732550",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Tess of the D’Urbervilles",
+      "author": "Thomas Hardy",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Outsiders",
+      "author": "S.E. Hinton",
+      "status": "completed",
+      "isbn": "9780142407332",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Catch-22",
+      "author": "Joseph Heller",
+      "status": "backlog",
+      "isbn": "9780684833392",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Handmaid's Tale",
+      "author": "Margaret Atwood",
+      "status": "backlog",
+      "isbn": "9781328879943",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Northanger Abbey",
+      "author": "Jane Austen",
+      "status": "completed",
+      "isbn": "9781593082642",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Metamorphosis",
+      "author": "Franz Kafka",
+      "status": "completed",
+      "isbn": "9780553213690",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Anne of Green Gables",
+      "author": "L.M. Montgomery",
+      "status": "completed",
+      "isbn": "9780451528827",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Scarlet Letter",
+      "author": "Nathaniel Hawthorne",
+      "status": "completed",
+      "isbn": "9780142437261",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "One Flew Over the Cuckoo’s Nest",
+      "author": "Ken Kesey",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Macbeth",
+      "author": "William Shakespeare",
+      "status": "completed",
+      "isbn": "9780998809106",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Odyssey",
+      "author": "Homer",
+      "status": "completed",
+      "isbn": "9780143039952",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Grapes of Wrath",
+      "author": "John Steinbeck",
+      "status": "backlog",
+      "isbn": "9780670016907",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Of Mice and Men",
+      "author": "John Steinbeck",
+      "status": "backlog",
+      "isbn": "9780142000670",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Alice’s Adventures in Wonderland / Through the Looking-Glass",
+      "author": "Lewis Carroll",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A Tale of Two Cities",
+      "author": "Charles Dickens",
+      "status": "completed",
+      "isbn": "9780141439600",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Gone with the Wind",
+      "author": "Margaret Mitchell",
+      "status": "completed",
+      "isbn": "9780446365383",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Adventures of Huckleberry Finn",
+      "author": "Mark Twain",
+      "status": "completed",
+      "isbn": "9780142437179",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A Christmas Carol",
+      "author": "Charles Dickens",
+      "status": "completed",
+      "isbn": "9781561797462",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "status": "backlog",
+      "isbn": "9780451525260",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Great Expectations",
+      "author": "Charles Dickens",
+      "status": "completed",
+      "isbn": "9780192833594",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Sense and Sensibility",
+      "author": "Jane Austen",
+      "status": "completed",
+      "isbn": "9780141439662",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Romeo and Juliet",
+      "author": "William Shakespeare",
+      "status": "completed",
+      "isbn": "9780743477116",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Frankenstein: The 1818 Text",
+      "author": "Mary Wollstonecraft Shelley",
+      "status": "completed",
+      "isbn": "9780143131847",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Catcher in the Rye",
+      "author": "J.D. Salinger",
+      "status": "backlog",
+      "isbn": "9780316769174",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Lord of the Flies",
+      "author": "William Golding",
+      "status": "completed",
+      "isbn": "9780140283334",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Fahrenheit 451",
+      "author": "Ray Bradbury",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Hamlet",
+      "author": "William Shakespeare",
+      "status": "completed",
+      "isbn": "9780521618748",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Wuthering Heights",
+      "author": "Emily Brontë",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Little Women",
+      "author": "Louisa May Alcott",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Count of Monte Cristo",
+      "author": "Alexandre Dumas",
+      "status": "completed",
+      "isbn": "9780140449266",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Animal Farm",
+      "author": "George Orwell",
+      "status": "backlog",
+      "isbn": "9780451526342",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "status": "completed",
+      "isbn": "9780743273565",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "1984",
+      "author": "George Orwell",
+      "status": "completed",
+      "isbn": "9780452284234",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "status": "backlog",
+      "isbn": "9781441341709",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "To Kill a Mockingbird",
+      "author": "Harper Lee",
+      "status": "backlog",
+      "isbn": "9780060935467",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Doors of Stone",
+      "author": "Patrick Rothfuss",
+      "status": "backlog",
+      "isbn": "9781423389446",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Slow Regard of Silent Things",
+      "author": "Patrick Rothfuss",
+      "status": "backlog",
+      "isbn": "9780756410438",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Wise Man's Fear",
+      "author": "Patrick Rothfuss",
+      "status": "backlog",
+      "isbn": "9780756404734",
       "dateCompleted": null,
       "rating": null,
       "notes": null,
@@ -13,10 +1239,1532 @@
     {
       "title": "The Name of the Wind",
       "author": "Patrick Rothfuss",
-      "status": "backlog",
-      "isbn": "9780756404741",
+      "status": "current",
+      "isbn": "9780756404079",
       "dateCompleted": null,
       "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Narrow Road Between Desires",
+      "author": "Patrick Rothfuss",
+      "status": "backlog",
+      "isbn": "9780756419189",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Lightning Tree",
+      "author": "Patrick Rothfuss",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "River of Souls",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "By Grace and Banners Fallen: Prologue to A Memory of Light (Wheel of Time)",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9781466829848",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Towers of Midnight",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9780765325945",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Gathering Storm",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9780765302304",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "What the Storm Means: Prologue to The Gathering Storm",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9781429952552",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Knife of Dreams",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9780812577563",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Crossroads of Twilight",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9780312864590",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Glimmers: Prologue to Crossroads of Twilight (Wheel of Time)",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Winter's Heart",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9780812575583",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Snow: The Prologue to Winter's Heart",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9780743215473",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Path of Daggers",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9780812550290",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A Crown of Swords",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9780812550283",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Lord of Chaos",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9780812513752",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Fires of Heaven",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9781857232097",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Shadow Rising",
+      "author": "Robert Jordan",
+      "status": "current",
+      "isbn": "9780812513738",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Dragon Reborn",
+      "author": "Robert Jordan",
+      "status": "completed",
+      "isbn": "9780765305114",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Great Hunt",
+      "author": "Robert Jordan",
+      "status": "completed",
+      "isbn": "9780812517729",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Eye of the World",
+      "author": "Robert Jordan",
+      "status": "completed",
+      "isbn": "9780812511819",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Earlier-Ravens (Wheel of Time 0.2)",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "New Spring",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "isbn": "9781841492612",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Strike at Shayol Ghul",
+      "author": "Robert Jordan",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Fork, the Witch, and the Worm: Eragon",
+      "author": "Christopher Paolini",
+      "status": "backlog",
+      "isbn": "9781984894885",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Murtagh",
+      "author": "Christopher Paolini",
+      "status": "backlog",
+      "isbn": "9781774882993",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Inheritance",
+      "author": "Christopher Paolini",
+      "status": "completed",
+      "isbn": "9780375856112",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Brisingr",
+      "author": "Christopher Paolini",
+      "status": "completed",
+      "isbn": "9780375826726",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Eldest",
+      "author": "Christopher Paolini",
+      "status": "completed",
+      "isbn": "9780375840401",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Eragon",
+      "author": "Christopher Paolini",
+      "status": "completed",
+      "isbn": "9780375826696",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Necromancer",
+      "author": "Michael  Scott",
+      "status": "completed",
+      "isbn": "9780385905169",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Enchantress",
+      "author": "Michael  Scott",
+      "status": "completed",
+      "isbn": "9780385735353",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Sorceress",
+      "author": "Michael  Scott",
+      "status": "completed",
+      "isbn": "9780385735292",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Warlock",
+      "author": "Michael  Scott",
+      "status": "completed",
+      "isbn": "9780385735339",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Magician",
+      "author": "Michael  Scott",
+      "status": "completed",
+      "isbn": "9780385733588",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Alchemyst",
+      "author": "Michael  Scott",
+      "status": "completed",
+      "isbn": "9780552562522",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Arcanum Unbounded: The Cosmere Collection",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9780765391162",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A Court of Wings and Ruin",
+      "author": "Sarah J. Maas",
+      "status": "current",
+      "isbn": "9781635575606",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Olympian Affair",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451466822",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "White Sand, Volume 1",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9781606908853",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Who Is Government? The Untold Story of Public Service",
+      "author": "Michael   Lewis",
+      "status": "backlog",
+      "isbn": "9798217047802",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Big Short: Inside the Doomsday Machine",
+      "author": "Michael   Lewis",
+      "status": "backlog",
+      "isbn": "9780393353150",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Abundance",
+      "author": "Ezra Klein",
+      "status": "backlog",
+      "isbn": "9781668023488",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Assassin's Blade",
+      "author": "Sarah J. Maas",
+      "status": "completed",
+      "isbn": "9781619632219",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Queen of Shadows",
+      "author": "Sarah J. Maas",
+      "status": "completed",
+      "isbn": "9781639731008",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Heir of Fire",
+      "author": "Sarah J. Maas",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Crown of Midnight",
+      "author": "Sarah J. Maas",
+      "status": "completed",
+      "isbn": "9781639730964",
+      "dateCompleted": "2025-04-08",
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Chasing the Prophecy",
+      "author": "Brandon Mull",
+      "status": "completed",
+      "isbn": "9781416997962",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Seeds of Rebellion",
+      "author": "Brandon Mull",
+      "status": "completed",
+      "isbn": "9781416997948",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A World Without Heroes",
+      "author": "Brandon Mull",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Shadows for Silence in the Forests of Hell",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9781938570087",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Twelve Months",
+      "author": "Jim  Butcher",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Law",
+      "author": "Jim  Butcher",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Tower of Dawn",
+      "author": "Sarah J. Maas",
+      "status": "backlog",
+      "isbn": "9781639731046",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Kingdom of Ash",
+      "author": "Sarah J. Maas",
+      "status": "backlog",
+      "isbn": "9781639731060",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Empire of Storms",
+      "author": "Sarah J. Maas",
+      "status": "backlog",
+      "isbn": "9781639731022",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A ​Court of Silver Flames",
+      "author": "Sarah J. Maas",
+      "status": "backlog",
+      "isbn": "9781681196282",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A Court of Frost and Starlight",
+      "author": "Sarah J. Maas",
+      "status": "backlog",
+      "isbn": "9781635575620",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Throne of Glass",
+      "author": "Sarah J. Maas",
+      "status": "completed",
+      "isbn": "9781639730940",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A Court of Mist and Fury",
+      "author": "Sarah J. Maas",
+      "status": "completed",
+      "isbn": "9781635575583",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A Court of Thorns and Roses",
+      "author": "Sarah J. Maas",
+      "status": "completed",
+      "isbn": "9781635575569",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Frugal Wizard’s Handbook for Surviving Medieval England",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9781938570339",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Brief Cases",
+      "author": "Jim  Butcher",
+      "status": "backlog",
+      "isbn": "9780451492128",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Warriorborn",
+      "author": "Jim  Butcher",
+      "status": "backlog",
+      "isbn": "9781039452435",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Aeronaut's Windlass",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780593642054",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Cold Days",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451464408",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Turn Coat",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451462565",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Small Favor",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451461896",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Changes",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451463173",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "White Night",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451461407",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "White Sand, Volume 3",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "White Sand, Volume 2",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9781524103422",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Nightblood",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Yumi and the Nightmare Painter",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9781938570377",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Sunlit Man",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9781938570391",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Tress of the Emerald Sea",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Sixth of the Dusk (The Cosmere)",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9781938570070",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Hope of Elantris",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 4,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Emperor's Soul",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9781616960926",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "White Sand",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Warbreaker",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Elantris",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9780765350374",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Rhythm of War",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9780765326386",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Dawnshard",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "193857026X",
+      "dateCompleted": null,
+      "rating": 4,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Way of Kings",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9780765326355",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Words of Radiance",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9780765326362",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Oathbringer",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Edgedancer",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9781250166548",
+      "dateCompleted": null,
+      "rating": 4,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Alloy of Law",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9780765330420",
+      "dateCompleted": null,
+      "rating": 4,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Shadows of Self",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9780765378552",
+      "dateCompleted": null,
+      "rating": 4,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Bands of Mourning",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9781466862678",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Lost Metal",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9780765391193",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Secret History",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 4,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Mistborn: The Final Empire",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9780765311788",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Well of Ascension",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9780765316882",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Hero of Ages",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "isbn": "9780765316899",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Eleventh Metal",
+      "author": "Brandon Sanderson",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 4,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Battle Ground",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780593199305",
+      "dateCompleted": null,
+      "rating": 4,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Peace Talks",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451464415",
+      "dateCompleted": null,
+      "rating": 3,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Ghost Story",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451463791",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Side Jobs",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451463654",
+      "dateCompleted": null,
+      "rating": 4,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Skin Game",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451464392",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Return of the King",
+      "author": "J.R.R. Tolkien",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Two Towers",
+      "author": "J.R.R. Tolkien",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Fellowship of the Ring",
+      "author": "J.R.R. Tolkien",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Hobbit, or There and Back Again",
+      "author": "J.R.R. Tolkien",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Harry Potter and the Half-Blood Prince",
+      "author": "J.K. Rowling",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Harry Potter and the Goblet of Fire",
+      "author": "J.K. Rowling",
+      "status": "completed",
+      "isbn": "9780439139595",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Harry Potter and the Cursed Child: Parts One and Two",
+      "author": "J.K. Rowling",
+      "status": "completed",
+      "isbn": "9780540027347",
+      "dateCompleted": null,
+      "rating": 3,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Harry Potter and the Chamber of Secrets",
+      "author": "J.K. Rowling",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Harry Potter and the Order of the Phoenix",
+      "author": "J.K. Rowling",
+      "status": "completed",
+      "isbn": "9780439686525",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Harry Potter and the Deathly Hallows",
+      "author": "J.K. Rowling",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Princeps' Fury",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780441016389",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Cursor's Fury",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780441014347",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Captain's Fury",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780441015276",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "First Lord's Fury",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780441017690",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Furies of Calderon",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780441012688",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Proven Guilty",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451461032",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "I Was A Teenage Bigfoot",
+      "author": "Jim  Butcher",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Dead Beat",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451460912",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Blood Rites",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451459879",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Vignette",
+      "author": "Jim  Butcher",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Death Masks",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451459404",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Summer Knight",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451458926",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Grave Peril",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "B is for Bigfoot",
+      "author": "Jim  Butcher",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Fool Moon",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451458124",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Storm Front",
+      "author": "Jim  Butcher",
+      "status": "completed",
+      "isbn": "9780451457813",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A Fistful of Warlocks",
+      "author": "Jim  Butcher",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Death & Honey",
+      "author": "Kevin Hearne",
+      "status": "backlog",
+      "isbn": "9781596069145",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "First Dangle and Other Stories",
+      "author": "Kevin Hearne",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Scourged",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "isbn": "9780345548542",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Besieged",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "isbn": "9780399181733",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Squirrel on the Train",
+      "author": "Kevin Hearne",
+      "status": "backlog",
+      "isbn": "9781596068483",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Purloined Poodle",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "isbn": "9781596068094",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Staked",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "isbn": "9780345548511",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Three Slices",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Shattered",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "isbn": "9780345548481",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Hunted",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "isbn": "9780345533630",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Trapped",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "isbn": "9780345533647",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Chapel Perilous",
+      "author": "Kevin Hearne",
+      "status": "backlog",
+      "isbn": "9780991423804",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Carniepunk: The Demon Barker of Wheat Street",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Two Ravens and One Crow",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "isbn": "9780385366434",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Tricked",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "isbn": "9780345533623",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Two Tales of the Iron Druid Chronicles",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "A Test of Mettle",
+      "author": "Kevin Hearne",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Hammered",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "isbn": "9780345522481",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Hexed",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "isbn": "9780345522498",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Hounded",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "isbn": "9780345522474",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Kaibab Unbound",
+      "author": "Kevin Hearne",
+      "status": "backlog",
+      "isbn": "9780730497998",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Clan Rathskeller",
+      "author": "Kevin Hearne",
+      "status": "backlog",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Grimoire of the Lamb",
+      "author": "Kevin Hearne",
+      "status": "completed",
+      "isbn": "9780345548290",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Dune",
+      "author": "Frank Herbert",
+      "status": "backlog",
+      "isbn": "9780593099322",
+      "dateCompleted": null,
+      "rating": 4,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Hitchhiker’s Guide to the Galaxy",
+      "author": "Douglas Adams",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "author": "J.K. Rowling",
+      "status": "completed",
+      "isbn": "9780439655484",
+      "dateCompleted": null,
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Hunger Games",
+      "author": "Suzanne Collins",
+      "status": "completed",
+      "isbn": "9780439023481",
+      "dateCompleted": null,
+      "rating": 3,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Harry Potter and the Philosopher’s Stone",
+      "author": "J.K. Rowling",
+      "status": "completed",
+      "dateCompleted": null,
+      "rating": 5,
       "notes": null,
       "challenges": []
     }
