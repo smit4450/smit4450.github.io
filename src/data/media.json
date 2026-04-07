@@ -46,29 +46,9 @@
   "shows": [
     {
       "title": "Severance",
-      "status": "current",
+      "status": "caught-up",
       "tmdbId": 95396,
       "currentSeason": 2,
-   
-      "dateCompleted": null,
-      "rating": null,
-      "notes": null,
-      "challenges": []
-    },
-    {
-      "title": "The Bear",
-      "status": "caught-up",
-      "tmdbId": 136315,
-      "currentSeason": 3,
-      "dateCompleted": null,
-      "rating": 5,
-      "notes": null,
-      "challenges": []
-    },
-    {
-      "title": "Shogun",
-      "status": "backlog",
-      "tmdbId": 126308,
       "dateCompleted": null,
       "rating": null,
       "notes": null,
