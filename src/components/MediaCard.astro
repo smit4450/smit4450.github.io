@@ -1,0 +1,177 @@
+---
+import type { EnrichedEntry, MediaType } from '../lib/mediaApi';
+import MediaStatusBadge from './MediaStatusBadge.astro';
+import MediaCoverPlaceholder from './MediaCoverPlaceholder.astro';
+import ChallengeList from './ChallengeList.astro';
+
+interface Props {
+	entry: EnrichedEntry;
+	type: MediaType;
+}
+
+const { entry, type } = Astro.props;
+
+const metaLine: string | null = (() => {
+	if (type === 'book' && entry.author) return entry.author;
+	if (type === 'game' && entry.platform) return entry.platform;
+	if (type === 'show' && entry.currentSeason != null) {
+		const ep = entry.currentEpisode != null ? `E${String(entry.currentEpisode).padStart(2, '0')}` : '';
+		return `S${String(entry.currentSeason).padStart(2, '0')}${ep}`;
+	}
+	return null;
+})();
+
+const stars = entry.rating
+	? '★'.repeat(entry.rating) + '☆'.repeat(5 - entry.rating)
+	: null;
+---
+
+<article class="media-card">
+	<div class="cover-wrapper">
+		{entry.coverUrl ? (
+			<img
+				src={entry.coverUrl}
+				alt={entry.title}
+				class="cover-img"
+				loading="lazy"
+				decoding="async"
+				onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+			/>
+			<div style="display:none;width:100%;height:100%">
+				<MediaCoverPlaceholder title={entry.title} type={type} />
+			</div>
+		) : (
+			<MediaCoverPlaceholder title={entry.title} type={type} />
+		)}
+	</div>
+
+	<div class="card-body">
+		<div class="card-meta">
+			<MediaStatusBadge status={entry.status} />
+			{metaLine && <span class="meta-line">{metaLine}</span>}
+		</div>
+
+		<h4 class="card-title">{entry.title}</h4>
+
+		{entry.description && (
+			<p class="card-description">{entry.description}</p>
+		)}
+
+		{stars && (
+			<p class="card-rating" aria-label={`${entry.rating} out of 5 stars`}>{stars}</p>
+		)}
+
+		{entry.notes && (
+			<p class="card-notes">{entry.notes}</p>
+		)}
+
+		{entry.challenges.length > 0 && (
+			<>
+				<hr class="challenges-divider" />
+				<p class="challenges-heading">Challenges</p>
+				<ChallengeList challenges={entry.challenges} />
+			</>
+		)}
+	</div>
+</article>
+
+<style>
+	.media-card {
+		border-radius: 12px;
+		overflow: hidden;
+		background: white;
+		box-shadow: 0 1px 3px rgba(var(--black), 0.08);
+		transition: box-shadow 0.2s ease, transform 0.2s ease;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.media-card:hover {
+		box-shadow: var(--box-shadow);
+		transform: translateY(-2px);
+	}
+
+	.cover-wrapper {
+		width: 100%;
+		height: 200px;
+		overflow: hidden;
+		flex-shrink: 0;
+		background: rgb(var(--gray-light));
+	}
+
+	.cover-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.card-body {
+		padding: 0.9rem 1rem 1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		flex: 1;
+	}
+
+	.card-meta {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+	}
+
+	.meta-line {
+		font-size: 0.78rem;
+		color: rgb(var(--gray));
+		font-weight: 500;
+	}
+
+	.card-title {
+		margin: 0;
+		font-size: 1rem;
+		color: rgb(var(--black));
+		line-height: 1.3;
+	}
+
+	.card-description {
+		margin: 0;
+		font-size: 0.8rem;
+		color: rgb(var(--gray));
+		line-height: 1.5;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.card-rating {
+		margin: 0;
+		font-size: 0.85rem;
+		color: #d97706;
+		letter-spacing: 0.05em;
+	}
+
+	.card-notes {
+		margin: 0;
+		font-size: 0.78rem;
+		color: rgb(var(--gray));
+		font-style: italic;
+		line-height: 1.4;
+	}
+
+	.challenges-divider {
+		border: none;
+		border-top: 1px solid rgb(var(--gray-light));
+		margin: 0.25rem 0;
+	}
+
+	.challenges-heading {
+		margin: 0;
+		font-size: 0.72rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: rgb(var(--gray));
+	}
+</style>

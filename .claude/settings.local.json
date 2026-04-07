@@ -13,7 +13,16 @@
       "Bash(mv \"MSI B550 GAMING GEN3 ATX AM4 Motherboard.jpg\" home-nas-build/)",
       "Bash(mv \"G.Skill Ripjaws V 16 GB \\(2 x 8 GB\\) DDR4-3600 CL16 Memory.jpg\" home-nas-build/)",
       "Bash(mv \"Western Digital Blue SN550 1 TB M.2-2280 PCIe 3.0 X4 NVME Solid State Drive.jpg\" home-nas-build/)",
-      "WebSearch"
+      "WebSearch",
+      "WebFetch(domain:openlibrary.org)",
+      "WebFetch(domain:www.themoviedb.org)",
+      "WebFetch(domain:rawg.io)",
+      "WebFetch(domain:api.igdb.com)",
+      "Bash(head -30 /c/Users/harri/source/repos/smit4450.github.io/src/content/project-updates/*.md)",
+      "WebFetch(domain:developer.themoviedb.org)",
+      "WebFetch(domain:api-docs.igdb.com)",
+      "WebFetch(domain:developers.google.com)",
+      "WebFetch(domain:isbndb.com)"
     ]
   }
 }

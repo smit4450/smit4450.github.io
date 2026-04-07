@@ -1,0 +1,270 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import MediaCard from '../../components/MediaCard.astro';
+import { loadMediaData } from '../../lib/mediaApi';
+import type { EnrichedEntry, MediaType } from '../../lib/mediaApi';
+
+const mediaData = await loadMediaData();
+
+type TabId = 'games' | 'books' | 'movies' | 'shows';
+
+const tabs: { id: TabId; label: string; verb: string }[] = [
+	{ id: 'games',  label: 'Games',  verb: 'Playing'  },
+	{ id: 'books',  label: 'Books',  verb: 'Reading'  },
+	{ id: 'movies', label: 'Movies', verb: 'Watching' },
+	{ id: 'shows',  label: 'Shows',  verb: 'Watching' },
+];
+
+const typeMap: Record<TabId, MediaType> = {
+	games: 'game',
+	books: 'book',
+	movies: 'movie',
+	shows: 'show',
+};
+
+function byStatus(entries: EnrichedEntry[], status: string) {
+	return entries.filter((e) => e.status === status);
+}
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title="Media · Harrison Smith" description="Books, movies, shows, and games I've read, watched, and played." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="page-header">
+				<h1>Media</h1>
+				<p class="page-desc">Books, movies, shows, and games — what I'm into.</p>
+			</div>
+
+			<div class="tab-bar" id="tab-bar" role="tablist" aria-label="Media type">
+				{tabs.map((tab, i) => (
+					<button
+						class={`tab-btn${i === 0 ? ' active' : ''}`}
+						data-tab={tab.id}
+						role="tab"
+						aria-selected={i === 0 ? 'true' : 'false'}
+					>
+						{tab.label}
+					</button>
+				))}
+			</div>
+
+			{tabs.map((tab, i) => {
+				const entries = mediaData[tab.id] as EnrichedEntry[];
+				const type = typeMap[tab.id];
+				const current   = byStatus(entries, 'current');
+				const completed = byStatus(entries, 'completed');
+				const backlog   = byStatus(entries, 'backlog');
+
+				return (
+					<div
+						class="tab-panel"
+						data-panel={tab.id}
+						role="tabpanel"
+						hidden={i !== 0 ? true : undefined}
+					>
+						{current.length > 0 && (
+							<section class="status-section">
+								<h2 class="section-heading">
+									<span class="section-dot section-dot--current" aria-hidden="true"></span>
+									Currently {tab.verb}
+								</h2>
+								<div class="media-grid">
+									{current.map((entry) => <MediaCard entry={entry} type={type} />)}
+								</div>
+							</section>
+						)}
+
+						{completed.length > 0 && (
+							<section class="status-section">
+								<h2 class="section-heading">
+									<span class="section-dot section-dot--completed" aria-hidden="true"></span>
+									Completed
+								</h2>
+								<div class="media-grid">
+									{completed.map((entry) => <MediaCard entry={entry} type={type} />)}
+								</div>
+							</section>
+						)}
+
+						{backlog.length > 0 && (
+							<section class="status-section">
+								<h2 class="section-heading">
+									<span class="section-dot section-dot--backlog" aria-hidden="true"></span>
+									Backlog
+								</h2>
+								<div class="media-grid">
+									{backlog.map((entry) => <MediaCard entry={entry} type={type} />)}
+								</div>
+							</section>
+						)}
+
+						{entries.length === 0 && (
+							<p class="empty-state">Nothing here yet.</p>
+						)}
+					</div>
+				);
+			})}
+
+			<p class="tmdb-attribution">
+				Movie and show data provided by <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">TMDB</a>.
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<script>
+	const tabBar = document.getElementById('tab-bar')!;
+	const panels = document.querySelectorAll<HTMLElement>('.tab-panel');
+	const VALID_TABS = ['games', 'books', 'movies', 'shows'];
+
+	function activate(tabName: string) {
+		tabBar.querySelectorAll<HTMLElement>('.tab-btn').forEach((btn) => {
+			const isActive = btn.dataset.tab === tabName;
+			btn.classList.toggle('active', isActive);
+			btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+		});
+		panels.forEach((panel) => {
+			if (panel.dataset.panel === tabName) {
+				panel.removeAttribute('hidden');
+			} else {
+				panel.setAttribute('hidden', '');
+			}
+		});
+		history.replaceState(null, '', '#' + tabName);
+	}
+
+	tabBar.addEventListener('click', (e) => {
+		const btn = (e.target as Element).closest<HTMLElement>('.tab-btn');
+		if (btn?.dataset.tab) activate(btn.dataset.tab);
+	});
+
+	const hash = location.hash.slice(1);
+	if (VALID_TABS.includes(hash)) activate(hash);
+</script>
+
+<style>
+	main {
+		max-width: 960px;
+		margin: 0 auto;
+		padding: 2rem 1.5rem 4rem;
+	}
+
+	.page-header {
+		margin-bottom: 2rem;
+	}
+
+	h1 {
+		margin: 0 0 0.25rem;
+	}
+
+	.page-desc {
+		margin: 0;
+		color: rgb(var(--gray));
+		font-size: 1.05rem;
+	}
+
+	/* Tab bar */
+	.tab-bar {
+		display: flex;
+		gap: 0.25rem;
+		margin-bottom: 2rem;
+		border-bottom: 2px solid rgb(var(--gray-light));
+	}
+
+	.tab-btn {
+		background: none;
+		border: none;
+		border-bottom: 3px solid transparent;
+		margin-bottom: -2px;
+		padding: 0.6rem 1.1rem;
+		font-family: inherit;
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: rgb(var(--gray));
+		cursor: pointer;
+		transition: color 0.15s, border-color 0.15s;
+		border-radius: 4px 4px 0 0;
+	}
+
+	.tab-btn:hover {
+		color: rgb(var(--gray-dark));
+	}
+
+	.tab-btn.active {
+		color: var(--accent);
+		border-bottom-color: var(--accent);
+	}
+
+	/* Section headings */
+	.status-section {
+		margin-bottom: 2.5rem;
+	}
+
+	.section-heading {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 1.1rem;
+		margin: 0 0 1rem;
+		color: rgb(var(--black));
+	}
+
+	.section-dot {
+		display: inline-block;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		flex-shrink: 0;
+	}
+
+	.section-dot--current   { background: #059669; }
+	.section-dot--completed { background: rgb(var(--gray)); }
+	.section-dot--backlog   { background: #7c3aed; }
+
+	/* Media grid */
+	.media-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+		gap: 1.25rem;
+	}
+
+	.empty-state {
+		color: rgb(var(--gray));
+		font-style: italic;
+		margin: 2rem 0;
+	}
+
+	/* TMDB attribution */
+	.tmdb-attribution {
+		margin-top: 3rem;
+		font-size: 0.8rem;
+		color: rgb(var(--gray));
+		text-align: center;
+	}
+
+	.tmdb-attribution a {
+		color: rgb(var(--gray));
+	}
+
+	.tmdb-attribution a:hover {
+		color: var(--accent);
+	}
+
+	@media (max-width: 720px) {
+		main {
+			padding: 1.5rem 1rem 3rem;
+		}
+
+		.media-grid {
+			grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+		}
+	}
+</style>

@@ -1,0 +1,48 @@
+---
+import type { MediaType } from '../lib/mediaApi';
+
+interface Props {
+	title: string;
+	type: MediaType;
+}
+
+const { title, type } = Astro.props;
+---
+
+<div class="cover-placeholder" data-type={type} aria-hidden="true">
+	<span>{title[0]}</span>
+</div>
+
+<style>
+	.cover-placeholder {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.cover-placeholder span {
+		font-size: 2.5rem;
+		font-weight: 700;
+		color: white;
+		text-transform: uppercase;
+		user-select: none;
+	}
+
+	[data-type='book'] {
+		background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+	}
+
+	[data-type='movie'] {
+		background: linear-gradient(135deg, #92400e, #d97706);
+	}
+
+	[data-type='show'] {
+		background: linear-gradient(135deg, #065f46, #10b981);
+	}
+
+	[data-type='game'] {
+		background: linear-gradient(135deg, #4c1d95, #7c3aed);
+	}
+</style>

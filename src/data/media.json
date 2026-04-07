@@ -1,0 +1,149 @@
+{
+  "books": [
+    {
+      "title": "Project Hail Mary",
+      "author": "Andy Weir",
+      "status": "completed",
+      "isbn": "9780593135204",
+      "dateCompleted": "2024-11-15",
+      "rating": 5,
+      "notes": "One of the best sci-fi books I've ever read.",
+      "challenges": []
+    },
+    {
+      "title": "The Name of the Wind",
+      "author": "Patrick Rothfuss",
+      "status": "completed",
+      "isbn": "9780756404741",
+      "dateCompleted": "2024-08-20",
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Wool",
+      "author": "Hugh Howey",
+      "status": "backlog",
+      "isbn": "9781476733951",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    }
+  ],
+  "movies": [
+    {
+      "title": "Dune: Part Two",
+      "status": "completed",
+      "tmdbId": 693134,
+      "year": 2024,
+      "dateCompleted": "2024-03-08",
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Interstellar",
+      "status": "completed",
+      "tmdbId": 157336,
+      "year": 2014,
+      "dateCompleted": "2023-06-01",
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Blade Runner 2049",
+      "status": "backlog",
+      "tmdbId": 335984,
+      "year": 2017,
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    }
+  ],
+  "shows": [
+    {
+      "title": "Severance",
+      "status": "current",
+      "tmdbId": 95396,
+      "currentSeason": 2,
+      "currentEpisode": 6,
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "The Bear",
+      "status": "completed",
+      "tmdbId": 136315,
+      "dateCompleted": "2024-07-10",
+      "rating": 5,
+      "notes": null,
+      "challenges": []
+    },
+    {
+      "title": "Shogun",
+      "status": "backlog",
+      "tmdbId": 126308,
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    }
+  ],
+  "games": [
+    {
+      "title": "Elden Ring",
+      "status": "completed",
+      "igdbId": 119133,
+      "platform": "PC",
+      "dateCompleted": "2022-05-01",
+      "rating": 5,
+      "notes": null,
+      "challenges": [
+        {
+          "name": "RL1 Run",
+          "description": "Complete the game at Rune Level 1",
+          "status": "in-progress",
+          "dateCompleted": null
+        },
+        {
+          "name": "All Remembrances",
+          "description": "Collect and exchange every Remembrance",
+          "status": "completed",
+          "dateCompleted": "2022-04-28"
+        }
+      ]
+    },
+    {
+      "title": "Hollow Knight",
+      "status": "current",
+      "igdbId": 27798,
+      "platform": "PC",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": [
+        {
+          "name": "Steel Soul",
+          "description": "Complete the game with permadeath enabled",
+          "status": "planned",
+          "dateCompleted": null
+        }
+      ]
+    },
+    {
+      "title": "Baldur's Gate 3",
+      "status": "backlog",
+      "igdbId": 119171,
+      "platform": "PC",
+      "dateCompleted": null,
+      "rating": null,
+      "notes": null,
+      "challenges": []
+    }
+  ]
+}
