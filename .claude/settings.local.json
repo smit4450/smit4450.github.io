@@ -23,7 +23,10 @@
       "WebFetch(domain:api-docs.igdb.com)",
       "WebFetch(domain:developers.google.com)",
       "WebFetch(domain:isbndb.com)",
-      "Bash(node -e ':*)"
+      "Bash(node -e ':*)",
+      "WebFetch(domain:dailydevsblog.com)",
+      "WebFetch(domain:www.codegenes.net)",
+      "WebFetch(domain:gist.github.com)"
     ]
   }
 }

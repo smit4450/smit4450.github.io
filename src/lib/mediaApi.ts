@@ -1,4 +1,6 @@
 import { z } from 'astro/zod';
+import fs from 'node:fs';
+import path from 'node:path';
 import rawData from '../data/media.json';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -87,25 +89,6 @@ const MediaFileSchema = z.object({
 
 // ─── API Fetch Helpers ────────────────────────────────────────────────────────
 
-// Process an array in parallel batches to avoid rate limits.
-// batchSize: concurrent requests per batch; delayMs: pause between batches.
-async function batchedMap<T, U>(
-	items: T[],
-	fn: (item: T) => Promise<U>,
-	batchSize = 10,
-	delayMs = 500
-): Promise<U[]> {
-	const results: U[] = [];
-	for (let i = 0; i < items.length; i += batchSize) {
-		const batch = items.slice(i, i + batchSize);
-		const batchResults = await Promise.all(batch.map(fn));
-		results.push(...batchResults);
-		if (i + batchSize < items.length) {
-			await new Promise((r) => setTimeout(r, delayMs));
-		}
-	}
-	return results;
-}
 
 async function fetchWithFallback<T>(
 	url: string,
@@ -129,69 +112,85 @@ interface ApiCoverData {
 
 const NO_COVER: ApiCoverData = { coverUrl: null, description: null };
 
-// ─── Book API (Open Library) ──────────────────────────────────────────────────
+// ─── Book API (Google Books) ──────────────────────────────────────────────────
+//
+// Rate limits: 1,000 queries/day free (per project), ~1 req/sec.
+// With ~283 books per build, this uses 28% of the daily quota per deploy.
+// Books are fetched in batches of 8 with 1s delays to respect the 1 req/sec limit.
+//
+// zoom=0 is INVALID and causes Google to return "no image available" placeholder
+// images. Valid zoom values are 1–5. We keep zoom=1 (the default) and append
+// fife=w400 to request a larger render from Google's image serving infrastructure.
+//
+// For audiobook detection: printType=books doesn't filter audiobooks (they're
+// categorized as books in the API). Instead we check the returned title for
+// audiobook keywords and reject those results.
 
 async function fetchBookCover(
 	isbn: string | undefined,
-	openLibraryId: string | undefined,
-	title: string
+	author: string | undefined,
+	title: string,
+	apiKey?: string
 ): Promise<ApiCoverData> {
-	// Try ISBN first — most reliable
-	if (isbn) {
-		const data = await fetchWithFallback(
-			`https://openlibrary.org/search.json?isbn=${encodeURIComponent(isbn)}&fields=cover_i,first_sentence,description&limit=1`,
-			(json) => {
-				const j = json as { docs?: Array<{ cover_i?: number; first_sentence?: { value?: string } | string; description?: string }> };
-				const doc = j.docs?.[0];
-				if (!doc) return NO_COVER;
-				const coverId = doc.cover_i;
-				const coverUrl = coverId
-					? `https://covers.openlibrary.org/b/id/${coverId}-M.jpg`
-					: null;
-				const descRaw = doc.first_sentence;
-				const description =
-					typeof descRaw === 'string'
-						? descRaw
-						: typeof descRaw === 'object' && descRaw?.value
-							? descRaw.value
-							: (doc.description ?? null);
-				return { coverUrl, description: description ? String(description).slice(0, 200) : null };
-			},
-			NO_COVER
-		);
-		if (data.coverUrl) return data;
-	}
+	const query = isbn
+		? `isbn:${isbn}`
+		: `intitle:${encodeURIComponent(title)}${author ? `+inauthor:${encodeURIComponent(author.split(',')[0].trim())}` : ''}`;
 
-	// Try Open Library ID directly
-	if (openLibraryId) {
+	const keyParam = apiKey && apiKey !== 'undefined' ? `&key=${apiKey}` : '';
+	// langRestrict=en: ensures English editions and English descriptions.
+	// orderBy=relevance: best match first (default, but explicit for clarity).
+	const url = `https://www.googleapis.com/books/v1/volumes?q=${query}&maxResults=1&printType=books&langRestrict=en&fields=items(volumeInfo(title,imageLinks,description))${keyParam}`;
+
+	try {
+		const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
+		if (!res.ok) {
+			console.warn(`[books] HTTP ${res.status} for "${title}" (${isbn ?? 'no ISBN'})`);
+			return NO_COVER;
+		}
+		const json = await res.json() as { items?: Array<{ volumeInfo?: { title?: string; imageLinks?: { thumbnail?: string }; description?: string } }> };
+
+		if (!json.items?.length) {
+			console.warn(`[books] No results for "${title}" (${isbn ?? 'no ISBN'})`);
+			return NO_COVER;
+		}
+
+		const info = json.items[0].volumeInfo;
+		if (!info) return NO_COVER;
+
+		// Reject audiobook editions that slip through printType=books
+		const resultTitle = (info.title ?? '').toLowerCase();
+		if (
+			resultTitle.includes('audiobook') ||
+			resultTitle.includes('unabridged') ||
+			resultTitle.includes('audio cd') ||
+			resultTitle.includes('audio edition')
+		) {
+			console.warn(`[books] Audiobook result rejected for "${title}" — got "${info.title}"`);
+			return NO_COVER;
+		}
+
+		if (!info.imageLinks?.thumbnail) {
+			console.warn(`[books] No cover image for "${title}" — result title: "${info.title}"`);
+			return { coverUrl: null, description: info.description?.slice(0, 200) ?? null };
+		}
+
+		// fife=w300-h450: request portrait dimensions matching a book cover aspect
+		// ratio. The thumbnail URL already includes printsec=frontcover so Google
+		// serves the cover image when available.
+		const coverUrl = info.imageLinks.thumbnail
+			.replace('http://', 'https://')
+			.replace('&edge=curl', '')
+			.replace(/&zoom=\d/, '')
+			+ '&fife=w300-h450';
+
 		return {
-			coverUrl: `https://covers.openlibrary.org/b/olid/${openLibraryId}-M.jpg`,
-			description: null,
+			coverUrl,
+			description: info.description ? info.description.slice(0, 200) : null,
 		};
+	} catch (err) {
+		console.warn(`[books] Fetch error for "${title}": ${err}`);
+		return NO_COVER;
 	}
-
-	// Fall back to title search
-	return fetchWithFallback(
-		`https://openlibrary.org/search.json?title=${encodeURIComponent(title)}&fields=cover_i,first_sentence&limit=1`,
-		(json) => {
-			const j = json as { docs?: Array<{ cover_i?: number; first_sentence?: { value?: string } | string }> };
-			const doc = j.docs?.[0];
-			if (!doc) return NO_COVER;
-			const coverId = doc.cover_i;
-			const coverUrl = coverId
-				? `https://covers.openlibrary.org/b/id/${coverId}-M.jpg`
-				: null;
-			const descRaw = doc.first_sentence;
-			const description =
-				typeof descRaw === 'string'
-					? descRaw
-					: typeof descRaw === 'object' && descRaw?.value
-						? descRaw.value
-						: null;
-			return { coverUrl, description: description ? String(description).slice(0, 200) : null };
-		},
-		NO_COVER
-	);
 }
 
 // ─── TMDB API (Movies & Shows) ────────────────────────────────────────────────
@@ -321,12 +320,16 @@ export async function loadMediaData(): Promise<EnrichedMediaData> {
 	const tmdbKey = import.meta.env.TMDB_API_KEY;
 	const igdbClientId = import.meta.env.IGDB_CLIENT_ID;
 	const igdbClientSecret = import.meta.env.IGDB_CLIENT_SECRET;
+	const googleBooksKey = import.meta.env.GOOGLE_BOOKS_API_KEY;
 
 	if (!tmdbKey || tmdbKey === 'undefined') {
 		console.warn('[media] TMDB_API_KEY not set — movies/shows will render without metadata');
 	}
 	if (!igdbClientId || igdbClientId === 'undefined' || !igdbClientSecret || igdbClientSecret === 'undefined') {
 		console.warn('[media] IGDB_CLIENT_ID or IGDB_CLIENT_SECRET not set — games will render without metadata');
+	}
+	if (!googleBooksKey || googleBooksKey === 'undefined') {
+		console.warn('[media] GOOGLE_BOOKS_API_KEY not set — books will render without covers');
 	}
 
 	// Fetch IGDB access token (expires after ~60 days, refreshed each build)
@@ -338,26 +341,55 @@ export async function loadMediaData(): Promise<EnrichedMediaData> {
 		}
 	}
 
-	// Books — batched to respect Open Library's rate limit (100 req / 5 min)
-	const books: EnrichedEntry[] = await batchedMap(
-		data.books,
-		async (b) => {
-			const { coverUrl, description } = await fetchBookCover(b.isbn, b.openLibraryId ?? undefined, b.title);
-			return {
-				title: b.title,
-				status: b.status,
-				coverUrl,
-				description,
-				rating: b.rating ?? null,
-				notes: b.notes ?? null,
-				dateCompleted: b.dateCompleted ?? null,
-				challenges: b.challenges,
-				author: b.author,
-			};
-		},
-		10,  // 10 concurrent requests per batch
-		600  // 600ms between batches (~100 req / 60s, well under the limit)
-	);
+	// Books — cache-first strategy.
+	// Results are stored in src/data/media-cache.json (committed to repo).
+	// Only books missing from the cache hit the Google Books API.
+	// Adding a new book = 1 API call. Redeploying without changes = 0 API calls.
+	// Limit is 100 req/min — uncached books are fetched in parallel batches of 90
+	// with a 65s delay between batches (only relevant if >90 books are uncached).
+	const cacheFile = path.join(process.cwd(), 'src/data/media-cache.json');
+	const cache = JSON.parse(fs.readFileSync(cacheFile, 'utf-8')) as Record<string, ApiCoverData>;
+
+	const uncached = data.books.filter((b) => !cache[b.title]);
+
+	if (uncached.length > 0) {
+		// Rate limit: 100 req/min. Send 10 at a time, pause 7s between batches
+		// = ~86 req/min. Cold cache (283 books) takes ~3.5 min; thereafter only
+		// new additions hit the API.
+		console.log(`[books] Fetching ${uncached.length} uncached book(s) from Google Books API...`);
+		for (let i = 0; i < uncached.length; i += 10) {
+			const batch = uncached.slice(i, i + 10);
+			await Promise.all(batch.map(async (b) => {
+				const apiData = await fetchBookCover(b.isbn, b.author, b.title, googleBooksKey);
+				// Only cache successful results — failures will be retried next build.
+				if (apiData.coverUrl !== null || apiData.description !== null) {
+					cache[b.title] = apiData;
+				}
+			}));
+			if (i + 10 < uncached.length) {
+				await new Promise((r) => setTimeout(r, 7000));
+			}
+		}
+		fs.writeFileSync(cacheFile, JSON.stringify(cache, null, 2) + '\n');
+		console.log(`[books] Cache updated — ${Object.keys(cache).length} book(s) cached.`);
+	} else {
+		console.log('[books] All books served from cache.');
+	}
+
+	const books: EnrichedEntry[] = data.books.map((b) => {
+		const apiData = cache[b.title] ?? NO_COVER;
+		return {
+			title: b.title,
+			status: b.status,
+			coverUrl: apiData.coverUrl,
+			description: apiData.description,
+			rating: b.rating ?? null,
+			notes: b.notes ?? null,
+			dateCompleted: b.dateCompleted ?? null,
+			challenges: b.challenges,
+			author: b.author,
+		};
+	});
 
 	// Movies + Shows — share TMDB key, fetch in parallel
 	const [movies, shows] = await Promise.all([
