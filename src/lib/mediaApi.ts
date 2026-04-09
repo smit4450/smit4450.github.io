@@ -150,7 +150,15 @@ async function fetchBookCover(
 		const json = await res.json() as { items?: Array<{ volumeInfo?: { title?: string; imageLinks?: { thumbnail?: string }; description?: string } }> };
 
 		if (!json.items?.length) {
-			console.warn(`[books] No results for "${title}" (${isbn ?? 'no ISBN'})`);
+			// If we searched by ISBN and got nothing, retry with title+author search.
+			// Goodreads exports often use edition ISBNs that Google Books doesn't index,
+			// but the book is findable by title. Passing undefined for isbn takes the
+			// intitle: branch and cannot recurse again.
+			if (isbn) {
+				console.warn(`[books] No results for ISBN "${isbn}" ("${title}") — retrying with title search`);
+				return fetchBookCover(undefined, author, title, apiKey);
+			}
+			console.warn(`[books] No results for "${title}" (no ISBN)`);
 			return NO_COVER;
 		}
 
