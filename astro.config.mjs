@@ -32,7 +32,6 @@ export default defineConfig({
 	redirects: {
 		'/about': '/resume',
 		'/blog': '/journal',
-		'/projects': '/journal',
 		'/media': '/',
 	},
 });

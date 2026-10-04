@@ -5,6 +5,7 @@ import ThemeToggle from './ThemeToggle.astro';
 
 const links = [
 	{ href: '/journal', label: 'Journal' },
+	{ href: '/projects', label: 'Projects' },
 	{ href: '/apps', label: 'Apps' },
 	{ href: '/resume', label: 'Résumé' },
 ];
@@ -134,7 +135,25 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
 			width: 100%;
 		}
 		ul {
+			flex-wrap: wrap;
 			justify-content: space-between;
+		}
+		/* Float the cursor beside the link so it doesn't take up room in the row. */
+		nav a {
+			position: relative;
+		}
+		nav a::before {
+			position: absolute;
+			right: calc(100% + 0.2rem);
+		}
+	}
+
+	@media (max-width: 380px) {
+		ul {
+			column-gap: 0.5rem;
+		}
+		nav a {
+			font-size: 1rem;
 		}
 	}
 </style>

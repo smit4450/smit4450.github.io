@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render, type CollectionEntry } from 'astro:content';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { name, kind, summary, image, imageAlt, install, links, requires, license } = project.data;
+const { Content } = await render(project);
+
+// Only link the journal entry once it's published.
+const post = project.data.post && (await getEntry(project.data.post));
+const story = post && (import.meta.env.DEV || !post.data.draft) ? `/journal/${post.id}/` : undefined;
+const meta = [requires, license && `${license} license`].filter(Boolean);
+---
+
+<article class="project panel">
+	<div class="shot">
+		<Image src={image} alt={imageAlt} widths={[480, 720, 960]} sizes="(min-width: 860px) 30rem, 100vw" />
+	</div>
+	<div class="body">
+		<p class="kicker">{kind}</p>
+		<h2>{name}</h2>
+		<p class="summary">{summary}</p>
+		<div class="highlights">
+			<Content />
+		</div>
+		{meta.length > 0 && <p class="meta">{meta.join(' · ')}</p>}
+		<div class="actions">
+			<a class="btn" href={install.url}>{install.label}</a>
+			{
+				links.map(({ label, url }) => (
+					<a class="btn btn-quiet" href={url}>
+						{label}
+					</a>
+				))
+			}
+		</div>
+		{
+			story && (
+				<p class="story">
+					<a href={story}>Read how I made it →</a>
+				</p>
+			)
+		}
+	</div>
+</article>
+
+<style>
+	.project {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		gap: 2rem;
+		align-items: start;
+		padding: 1.5rem;
+	}
+
+	.shot {
+		display: block;
+		background: var(--panel-2);
+		box-shadow:
+			0 calc(var(--px) * -1) 0 0 var(--line),
+			0 var(--px) 0 0 var(--line),
+			calc(var(--px) * -1) 0 0 0 var(--line),
+			var(--px) 0 0 0 var(--line);
+		margin: var(--px);
+	}
+
+	.shot :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	h2 {
+		font-size: 2rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.summary {
+		font-size: 1.2rem;
+		line-height: 1.5;
+	}
+
+	.highlights :global(ul) {
+		margin: 0 0 1rem;
+		padding-left: 1.2rem;
+		list-style: square;
+		font-size: 1.1rem;
+		line-height: 1.5;
+	}
+
+	.highlights :global(li::marker) {
+		color: var(--accent);
+	}
+
+	.highlights :global(li + li) {
+		margin-top: 0.3rem;
+	}
+
+	.meta {
+		font-family: var(--ui);
+		font-size: 0.95rem;
+		color: var(--ink-soft);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.story {
+		margin: 1.25rem 0 0;
+		font-family: var(--ui);
+		font-size: 1.05rem;
+	}
+
+	@media (max-width: 860px) {
+		.project {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.actions {
+			flex-direction: column;
+		}
+	}
+</style>

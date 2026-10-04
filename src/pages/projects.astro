@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import EmptyState from '../components/EmptyState.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { EMAIL } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout
+	title="Projects"
+	description="Things Harrison Smith has built that you can install and use yourself."
+	wide
+>
+	<header class="page-head">
+		<p class="kicker">From the forge</p>
+		<h1>Projects</h1>
+		<p class="lede">
+			Things I've built that you can install and use yourself. Found a bug or have an idea? Open an
+			issue on GitHub or <a href={`mailto:${EMAIL}`}>send me a note</a>.
+		</p>
+	</header>
+
+	{
+		projects.length > 0 ? (
+			<div class="projects">
+				{projects.map((project) => (
+					<ProjectCard project={project} />
+				))}
+			</div>
+		) : (
+			<EmptyState sprite="anvil" title="The forge is still warming up">
+				<p>Nothing to hand out just yet. Check back soon.</p>
+			</EmptyState>
+		)
+	}
+</BaseLayout>
+
+<style>
+	.projects {
+		display: grid;
+		gap: 2.5rem;
+	}
+</style>

@@ -184,6 +184,26 @@ export const SPRITES = {
 			'................',
 		],
 	},
+	anvil: {
+		rows: [
+			'................',
+			'................',
+			'................',
+			'.kkkkkkkkkkkkkk.',
+			'kllllllllllllllk',
+			'.kkgggggggggggdk',
+			'...kkddddddddkk.',
+			'.....kdddddk....',
+			'.....kdgdddk....',
+			'.....kdgdddk....',
+			'....kdddddddk...',
+			'..kkgggggggggkk.',
+			'.kllllllllllllk.',
+			'.kddddddddddddk.',
+			'.kkkkkkkkkkkkkk.',
+			'................',
+		],
+	},
 	sprout: {
 		rows: [
 			'................',

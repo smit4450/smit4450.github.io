@@ -33,6 +33,32 @@ Write here.
 
 In `.mdx` posts you can drop in any sprite: `import Sprite from '../../components/Sprite.astro'` then `<Sprite name="mushroom" size={48} />`.
 
+## Adding a project
+
+The projects page lists things people can install and use. Add a Markdown file to `src/content/projects/`; newest projects (by `date`) are listed first.
+
+```markdown
+---
+name: Book and Quill
+kind: Obsidian theme + plugin
+summary: "One or two sentences on what it is and who it's for."
+image: ../../assets/journal/book-and-quill/light-book.png
+imageAlt: "What the screenshot shows"
+date: 2026-10-04
+install:                     # the main button
+  label: How to install
+  url: https://github.com/you/project#installing
+links:                       # optional extra buttons
+  - label: Source
+    url: https://github.com/you/project
+post: book-and-quill         # optional: a journal entry, linked once it's published
+requires: Obsidian 1.13 or newer   # optional
+license: MIT                       # optional
+---
+
+- Optional highlights, shown as a list on the card
+```
+
 ## Changing the apps page
 
 Apps are listed in `src/data/apps.ts`. Each entry has a name, URL, sprite, fantasy title, description, and a `probe`, which the status lamp uses to check whether the app is reachable from the visitor's browser:
