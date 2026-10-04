@@ -1,20 +1,19 @@
-import { getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getPosts } from '../lib/posts.ts';
 
 export async function GET(context) {
-	const updates = (await getCollection('projectUpdates')).sort(
-		(a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-	);
+	const posts = await getPosts();
 	return rss({
-		title: `${SITE_TITLE} — Project Updates`,
+		title: `${SITE_TITLE} · Journal`,
 		description: SITE_DESCRIPTION,
 		site: context.site,
-		items: updates.map((u) => ({
-			title: u.data.title,
-			description: u.data.summary ?? '',
-			pubDate: u.data.date,
-			link: `/projects/${u.data.projectId}/`,
+		items: posts.map((post) => ({
+			title: post.data.title,
+			description: post.data.description,
+			pubDate: post.data.pubDate,
+			categories: post.data.tags,
+			link: `/journal/${post.id}/`,
 		})),
 	});
 }

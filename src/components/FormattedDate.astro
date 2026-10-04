@@ -1,17 +1,20 @@
 ---
 interface Props {
 	date: Date;
+	format?: 'long' | 'short';
 }
 
-const { date } = Astro.props;
+const { date, format = 'long' } = Astro.props;
 ---
 
 <time datetime={date.toISOString()}>
 	{
 		date.toLocaleDateString('en-us', {
-			year: 'numeric',
+			year: format === 'long' ? 'numeric' : undefined,
 			month: 'short',
 			day: 'numeric',
+			// Frontmatter dates are midnight UTC; don't let the build machine's zone shift them a day.
+			timeZone: 'UTC',
 		})
 	}
 </time>

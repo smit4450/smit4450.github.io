@@ -1,0 +1,49 @@
+---
+import type { SpriteName } from '../lib/sprites.ts';
+import Sprite from './Sprite.astro';
+
+interface Props {
+	sprite?: SpriteName;
+	title: string;
+}
+
+const { sprite = 'sprout', title } = Astro.props;
+---
+
+<div class="empty panel">
+	<Sprite name={sprite} size={64} class="bob" />
+	<div>
+		<p class="title">{title}</p>
+		<slot />
+	</div>
+</div>
+
+<style>
+	.empty {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	.title {
+		font-family: var(--ui);
+		font-size: 1.25rem;
+		font-weight: 600;
+		color: var(--heading);
+		margin: 0 0 0.25rem;
+	}
+
+	.empty :global(p:last-child) {
+		margin-bottom: 0;
+	}
+
+	.empty :global(.bob) {
+		animation: bob 1.6s steps(2) infinite;
+	}
+
+	@keyframes bob {
+		50% {
+			transform: translateY(-4px);
+		}
+	}
+</style>

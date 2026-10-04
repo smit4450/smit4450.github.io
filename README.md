@@ -1,62 +1,53 @@
-# Astro Starter Kit: Blog
+# harrisonsmith.me
 
-```sh
-npm create astro@latest -- --template blog
+My personal site: a small pixel-art garden with a journal, a gateway to my self-hosted apps, and a résumé. Built with [Astro](https://astro.build) and deployed to GitHub Pages on every push to `master`.
+
+## Commands
+
+| Command | Action |
+| :--- | :--- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Dev server at `localhost:4321` (shows drafts) |
+| `npm run build` | Build the site to `./dist/` (drafts left out) |
+| `npm run preview` | Preview the built site |
+| `npm run icons` | Regenerate favicons and the social preview image in `public/` |
+
+## Writing a journal entry
+
+Add a Markdown (`.md`) or MDX (`.mdx`) file to `src/content/posts/`. The filename becomes the URL, so `src/content/posts/first-light.md` is published at `/journal/first-light/`.
+
+```markdown
+---
+title: "First light"
+description: "One or two sentences shown in the journal list and link previews."
+pubDate: 2026-10-04
+tags: ["homelab"]       # optional
+updatedDate: 2026-10-10 # optional, shown as "Last tended"
+heroImage: ./cover.jpg  # optional, relative to the post file
+heroAlt: "What the image shows"
+draft: true             # optional; drafts only appear in `npm run dev`
+---
+
+Write here.
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+In `.mdx` posts you can drop in any sprite: `import Sprite from '../../components/Sprite.astro'` then `<Sprite name="mushroom" size={48} />`.
 
-Features:
+## Changing the apps page
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+Apps are listed in `src/data/apps.ts`. Each entry has a name, URL, sprite, fantasy title, description, and a `probe`, which the status lamp uses to check whether the app is reachable from the visitor's browser:
 
-## 🚀 Project Structure
+- `{ image: '/favicon.ico' }` loads a small image the app serves.
+- `{ fetch: '/System/Ping' }` requests an endpoint that allows cross-origin requests (Jellyfin does).
 
-Inside of your Astro project, you'll see the following folders and files:
+If an app update moves that file, its lamp will show "Can't reach" even though the app is up. Point the probe at a file that still exists.
 
-```text
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
+## The pixel art
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+All art is generated at build time. There are no image files.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `src/lib/sprites.ts` holds hand-drawn sprites as text, one character per pixel, keyed to the [Endesga 32](https://lospec.com/palette-list/endesga-32) palette in `src/lib/pixels.ts`.
+- `src/lib/scene.ts` draws the landing-page landscape in code. Its colors are CSS variables, so the same pixels re-color for day and night.
+- `src/lib/garden.ts` draws the strip of grass and flowers above the footer.
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+The day/night theme follows the visitor's system setting until they flip the toggle in the header, which is remembered.

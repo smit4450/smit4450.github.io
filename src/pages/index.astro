@@ -1,276 +1,296 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import EmptyState from '../components/EmptyState.astro';
+import HeroScene from '../components/HeroScene.astro';
+import PostList from '../components/PostList.astro';
+import Sprite from '../components/Sprite.astro';
+import { APPS } from '../data/apps';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts } from '../lib/posts.ts';
+import type { SpriteName } from '../lib/sprites.ts';
 
-const skills = {
-	'Languages': ['C#', 'TypeScript', 'JavaScript', 'Python', 'C', 'C++', 'SQL', 'HTML/CSS'],
-	'Frameworks': ['.NET Core/Framework', 'Angular', 'Entity Framework', 'React', 'Tailwind CSS'],
-	'Cloud & DevOps': ['Azure', 'Docker', 'CI/CD Pipelines', 'Azure Bicep', 'Container Registry'],
-	'Tools': ['Agile/Scrum', 'REST APIs', 'OData', 'Git', 'Clean Architecture'],
-};
+const latest = (await getPosts()).slice(0, 3);
 
-const experience = [
+const greeting =
+	"Welcome, traveler! You've wandered into my little corner of the internet. I'm a software engineer by trade and a tinkerer by nature. Rest by the fire a while, read what I've been writing, or head on up to the castle for the apps.";
+
+const appNames = new Intl.ListFormat('en', { type: 'conjunction' }).format(APPS.map((app) => app.name));
+
+const destinations: { href: string; label: string; sprite: SpriteName; blurb: string }[] = [
 	{
-		company: 'Winthrop Capital Management',
-		location: 'Carmel, IN',
-		role: 'Software Engineer',
-		period: 'June 2025 – Present',
-		bullets: [
-			'Architected Web WOMBAT, a cloud-native Angular/ASP.NET application replacing a legacy WinForms system for investment analysts and operations.',
-			'Achieved loading times up to 100× faster via database normalization, indexing, query optimization, and lightweight EF projections.',
-			'Deployed on Azure (Virtual Networks, App Services, SQL Server, App Gateway, Redis) configured via Bicep scripts; automated CI/CD with Azure Pipelines and Docker.',
-		],
+		href: '/journal',
+		label: 'Journal',
+		sprite: 'quill',
+		blurb: 'Things I write down whenever the mood strikes.',
 	},
+	{ href: '/apps', label: 'Apps', sprite: 'key', blurb: `${appNames}.` },
 	{
-		company: 'Winthrop Capital Management',
-		location: 'Carmel, IN',
-		role: 'Software Engineering Intern',
-		period: 'May – August 2024',
-		bullets: [
-			'Refactored 100+ financial calculations into a centralized library, improving maintainability and calculation consistency.',
-			'Produced 30 UML diagrams to visualize dataflow between UI and SQL database.',
-			'Built an automated financial report to streamline government treasury bond data collection.',
-		],
-	},
-	{
-		company: 'ECELabs.io',
-		location: 'West Lafayette, IN',
-		role: 'Research Associate',
-		period: 'January – May 2024',
-		bullets: [
-			'Built hardware and software analytics dashboards providing real-time server stats and Google Analytics insights.',
-			'Identified and resolved an I/O bottleneck through performance profiling, improving system throughput under load.',
-		],
+		href: '/resume',
+		label: 'Résumé',
+		sprite: 'shield',
+		blurb: 'The professional side: experience, skills, and how to reach me.',
 	},
 ];
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<!-- Hero -->
-			<section class="hero">
-				<div class="hero-text">
-					<p class="eyebrow">Hi, I'm</p>
-					<h1>Harrison Smith</h1>
-					<p class="tagline">Software Engineer · Full-Stack · Cloud</p>
-					<p class="bio">
-						Currently modernizing financial workflows at Winthrop Capital Management.
-						Purdue Computer Engineering grad with a passion for clean architecture and developer tooling.
-					</p>
-					<div class="cta-group">
-						<a href="/about" class="btn btn-primary">About Me</a>
-						<a href="/projects" class="btn btn-secondary">My Projects</a>
-					</div>
-				</div>
-			</section>
+<BaseLayout wide>
+	<section class="hero" aria-label="Welcome">
+		<div class="frame panel">
+			<HeroScene />
+		</div>
+		<div class="dialogue panel" data-dialogue>
+			<p class="speaker">Harrison</p>
+			<p class="line">
+				<span class="sr-only">{greeting}</span>
+				<span class="ghost" aria-hidden="true">{greeting}</span>
+				<span class="typed" aria-hidden="true" data-typed>{greeting}</span>
+			</p>
+			<span class="next" aria-hidden="true"></span>
+		</div>
+	</section>
 
-			<hr />
+	<div class="below">
+		<section class="menu panel" aria-labelledby="menu-title">
+			<h2 id="menu-title">Where to?</h2>
+			<ul>
+				{
+					destinations.map(({ href, label, sprite, blurb }) => (
+						<li>
+							<a href={href}>
+								<Sprite name={sprite} size={48} />
+								<span>
+									<span class="label">{label}</span>
+									<span class="blurb">{blurb}</span>
+								</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</section>
 
-			<!-- Skills -->
-			<section class="section">
-				<h2>Technical Skills</h2>
-				<div class="skills-grid">
-					{Object.entries(skills).map(([category, items]) => (
-						<div class="skill-group">
-							<h3>{category}</h3>
-							<div class="tags">
-								{items.map(item => <span class="tag">{item}</span>)}
-							</div>
-						</div>
-					))}
-				</div>
-			</section>
+		<section class="latest" aria-labelledby="latest-title">
+			<h2 id="latest-title">Fresh from the journal</h2>
+			{
+				latest.length > 0 ? (
+					<>
+						<PostList posts={latest} />
+						<p class="more">
+							<a href="/journal">Every entry →</a>
+						</p>
+					</>
+				) : (
+					<EmptyState title="Nothing planted yet">
+						<p>
+							The first entry is still a seed. Check back soon, or follow along with{' '}
+							<a href="/rss.xml">RSS</a>.
+						</p>
+					</EmptyState>
+				)
+			}
+		</section>
+	</div>
+</BaseLayout>
 
-			<hr />
+<script>
+	// Type the greeting out like an RPG text box, once per visit. Click to skip.
+	const box = document.querySelector<HTMLElement>('[data-dialogue]');
+	const typed = box?.querySelector<HTMLElement>('[data-typed]');
+	const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	let seen = false;
+	try {
+		seen = sessionStorage.getItem('greeted') === '1';
+		sessionStorage.setItem('greeted', '1');
+	} catch {}
 
-			<!-- Experience -->
-			<section class="section">
-				<h2>Experience</h2>
-				<div class="timeline">
-					{experience.map(job => (
-						<div class="job">
-							<div class="job-header">
-								<div>
-									<span class="job-role">{job.role}</span>
-									<span class="job-company"> · {job.company}</span>
-									<span class="job-location">, {job.location}</span>
-								</div>
-								<span class="job-period">{job.period}</span>
-							</div>
-							<ul class="job-bullets">
-								{job.bullets.map(b => <li>{b}</li>)}
-							</ul>
-						</div>
-					))}
-				</div>
-			</section>
-
-			<hr />
-
-			<!-- Education -->
-			<section class="section">
-				<h2>Education</h2>
-				<div class="job">
-					<div class="job-header">
-						<div>
-							<span class="job-role">BS in Computer Engineering</span>
-							<span class="job-company"> · Purdue University</span>
-							<span class="job-location">, West Lafayette, IN</span>
-						</div>
-						<span class="job-period">May 2025</span>
-					</div>
-					<p style="margin: 0.25rem 0 0;">Minor: German &nbsp;·&nbsp; GPA: 3.32</p>
-				</div>
-			</section>
-		</main>
-		<Footer />
-	</body>
-</html>
+	if (box && typed && !reduceMotion && !seen) {
+		const text = typed.textContent ?? '';
+		let shown = 0;
+		box.classList.add('typing');
+		typed.textContent = '';
+		const timer = setInterval(() => {
+			shown += 1;
+			typed.textContent = text.slice(0, shown);
+			if (shown >= text.length) finish();
+		}, 24);
+		function finish() {
+			clearInterval(timer);
+			typed!.textContent = text;
+			box!.classList.remove('typing');
+		}
+		box.addEventListener('click', finish, { once: true });
+	}
+</script>
 
 <style>
-	main {
-		max-width: 860px;
-	}
-
-	/* Hero */
 	.hero {
-		padding: 3rem 0 2rem;
-	}
-	.eyebrow {
-		font-size: 1rem;
-		color: rgb(var(--gray));
-		margin: 0 0 0.25rem;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-	}
-	.hero h1 {
-		margin: 0 0 0.25rem;
-	}
-	.tagline {
-		font-size: 1.1rem;
-		color: var(--accent);
-		margin: 0 0 1rem;
-		font-weight: 700;
-	}
-	.bio {
-		font-size: 1rem;
-		color: rgb(var(--gray-dark));
-		max-width: 600px;
-		margin-bottom: 1.5rem;
-	}
-	.cta-group {
-		display: flex;
-		gap: 1rem;
-		flex-wrap: wrap;
-	}
-	.btn {
-		display: inline-block;
-		padding: 0.55rem 1.4rem;
-		border-radius: 6px;
-		font-size: 0.95rem;
-		font-weight: 700;
-		text-decoration: none;
-		transition: opacity 0.15s;
-	}
-	.btn:hover {
-		opacity: 0.85;
-	}
-	.btn-primary {
-		background: var(--accent);
-		color: #fff;
-	}
-	.btn-secondary {
-		border: 2px solid var(--accent);
-		color: var(--accent);
+		margin-bottom: 3rem;
 	}
 
-	/* Sections */
-	.section {
-		padding: 1.5rem 0;
-	}
-	.section h2 {
-		font-size: 1.6rem;
-		margin-bottom: 1rem;
-	}
-	hr {
-		margin: 0.5rem 0;
+	.frame {
+		padding: 0;
+		overflow: hidden;
 	}
 
-	/* Skills */
-	.skills-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-		gap: 1.25rem;
-	}
-	.skill-group h3 {
-		font-size: 0.85rem;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: rgb(var(--gray));
-		margin-bottom: 0.5rem;
-	}
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-	}
-	.tag {
-		background: rgb(var(--gray-light));
-		color: rgb(var(--gray-dark));
-		padding: 0.2rem 0.6rem;
-		border-radius: 4px;
-		font-size: 0.8rem;
-		font-weight: 600;
+	.dialogue {
+		position: relative;
+		z-index: 1;
+		max-width: 46rem;
+		margin: -1.75rem auto 0;
+		padding: 1.5rem 2rem 1.5rem;
+		cursor: default;
 	}
 
-	/* Experience */
-	.timeline {
-		display: flex;
-		flex-direction: column;
-		gap: 1.75rem;
-	}
-	.job-header {
-		display: flex;
-		justify-content: space-between;
-		align-items: flex-start;
-		flex-wrap: wrap;
-		gap: 0.25rem;
-		margin-bottom: 0.5rem;
-	}
-	.job-role {
-		font-weight: 700;
-		color: rgb(var(--black));
-		font-size: 1rem;
-	}
-	.job-company {
-		color: rgb(var(--gray-dark));
-		font-size: 1rem;
-	}
-	.job-location {
-		color: rgb(var(--gray));
-		font-size: 0.95rem;
-	}
-	.job-period {
-		color: rgb(var(--gray));
-		font-size: 0.85rem;
-		white-space: nowrap;
-	}
-	.job-bullets {
+	.speaker {
+		position: absolute;
+		top: calc(-1.1rem - var(--px));
+		left: 1.25rem;
 		margin: 0;
-		padding-left: 1.25rem;
-		font-size: 0.92rem;
-		line-height: 1.6;
-		color: rgb(var(--gray-dark));
+		padding: 0.15rem 0.75rem;
+		font-family: var(--ui);
+		font-size: 1rem;
+		font-weight: 600;
+		background: var(--btn);
+		color: var(--btn-ink);
+		box-shadow:
+			0 calc(var(--px) * -1) 0 0 var(--line),
+			0 var(--px) 0 0 var(--line),
+			calc(var(--px) * -1) 0 0 0 var(--line),
+			var(--px) 0 0 0 var(--line);
 	}
-	.job-bullets li {
-		margin-bottom: 0.35rem;
+
+	.line {
+		display: grid;
+		margin: 0;
+		font-size: 1.3rem;
+		line-height: 1.6;
+	}
+
+	.ghost,
+	.typed {
+		grid-area: 1 / 1;
+	}
+
+	.ghost {
+		visibility: hidden;
+	}
+
+	/* Blinking "more" arrow, shown once the text has finished. */
+	.next {
+		position: absolute;
+		right: 1.25rem;
+		bottom: 0.6rem;
+		width: 0.8rem;
+		height: 0.55rem;
+		background: var(--accent);
+		clip-path: polygon(0 0, 100% 0, 50% 100%);
+		animation: bounce 0.9s steps(1) infinite;
+	}
+
+	.typing .next {
+		visibility: hidden;
+	}
+
+	.typing {
+		cursor: pointer;
+	}
+
+	@keyframes bounce {
+		50% {
+			transform: translateY(3px);
+		}
+	}
+
+	.below {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+		gap: 2.5rem;
+		align-items: start;
+	}
+
+	.menu h2,
+	.latest h2 {
+		font-size: 1.5rem;
+	}
+
+	.menu ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.menu a {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 0.75rem 0.75rem 0.75rem 1.5rem;
+		color: var(--ink);
+		text-decoration: none;
+	}
+
+	.menu a::before {
+		content: '';
+		position: absolute;
+		left: 0.25rem;
+		width: 0.6rem;
+		height: 0.9rem;
+		background: var(--accent);
+		clip-path: polygon(0 0, 100% 50%, 0 100%);
+		visibility: hidden;
+	}
+
+	.menu a:hover,
+	.menu a:focus-visible {
+		background: var(--panel-2);
+	}
+
+	.menu a:hover::before,
+	.menu a:focus-visible::before {
+		visibility: visible;
+		animation: blink 0.8s steps(1) infinite;
+	}
+
+	@keyframes blink {
+		50% {
+			visibility: hidden;
+		}
+	}
+
+	.label {
+		display: block;
+		font-family: var(--ui);
+		font-size: 1.4rem;
+		font-weight: 600;
+		color: var(--heading);
+		line-height: 1.2;
+	}
+
+	.blurb {
+		display: block;
+		font-size: 1.05rem;
+		color: var(--ink-soft);
+		line-height: 1.4;
+	}
+
+	.latest {
+		padding-top: 1.25rem;
+	}
+
+	.more {
+		margin-top: 1.5rem;
+		font-family: var(--ui);
+	}
+
+	@media (max-width: 860px) {
+		.below {
+			grid-template-columns: 1fr;
+		}
+		.dialogue {
+			margin: calc(1.25rem + var(--px)) var(--px) 0;
+			padding: 1.5rem 1.25rem 1.75rem;
+		}
+		.line {
+			font-size: 1.15rem;
+		}
 	}
 </style>

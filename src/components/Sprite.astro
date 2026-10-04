@@ -1,0 +1,30 @@
+---
+import { renderSprite } from '../lib/pixels.ts';
+import { SPRITES, type SpriteName } from '../lib/sprites.ts';
+
+interface Props {
+	name: SpriteName;
+	/** Rendered width in CSS pixels. Multiples of the sprite width stay crispest. */
+	size?: number;
+	/** Accessible name. Omit for decorative sprites. */
+	label?: string;
+	class?: string;
+}
+
+const { name, size = 32, label, class: className } = Astro.props;
+const canvas = renderSprite(SPRITES[name]);
+const height = Math.round((size * canvas.height) / canvas.width);
+---
+
+<svg
+	class:list={['sprite', className]}
+	viewBox={`0 0 ${canvas.width} ${canvas.height}`}
+	width={size}
+	height={height}
+	shape-rendering="crispEdges"
+	role={label ? 'img' : undefined}
+	aria-label={label}
+	aria-hidden={label ? undefined : 'true'}
+>
+	{canvas.paths().map(({ fill, d }) => <path fill={fill} d={d} />)}
+</svg>

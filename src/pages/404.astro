@@ -1,0 +1,52 @@
+---
+import Sprite from '../components/Sprite.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Lost" description="This page wandered off.">
+	<div class="lost">
+		<Sprite name="slime" size={128} class="slime" />
+		<h1>A wild 404 appeared!</h1>
+		<p class="lede">
+			Whatever used to live here has wandered off, or never existed at all. Some older pages
+			were retired when the site was rebuilt.
+		</p>
+		<p class="choices">
+			<a class="btn" href="/">Return home</a>
+			<a class="btn btn-quiet" href="/journal">Journal</a>
+			<a class="btn btn-quiet" href="/apps">Apps</a>
+		</p>
+	</div>
+</BaseLayout>
+
+<style>
+	.lost {
+		text-align: center;
+		padding-top: 2rem;
+	}
+
+	.lost :global(.slime) {
+		display: block;
+		margin: 0 auto 1.5rem;
+		animation: squish 1.2s steps(2) infinite;
+		transform-origin: bottom center;
+	}
+
+	@keyframes squish {
+		50% {
+			transform: scale(1.1, 0.9);
+		}
+	}
+
+	.lede {
+		margin-inline: auto;
+	}
+
+	.choices {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 2rem;
+	}
+</style>

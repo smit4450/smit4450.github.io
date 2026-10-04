@@ -1,0 +1,160 @@
+---
+import type { App } from '../data/apps';
+import Sprite from './Sprite.astro';
+
+interface Props {
+	app: App;
+}
+
+const { app } = Astro.props;
+const host = new URL(app.url).host;
+const probe =
+	'image' in app.probe
+		? { 'data-probe-image': new URL(app.probe.image, app.url).href }
+		: { 'data-probe-fetch': new URL(app.probe.fetch, app.url).href };
+---
+
+<article class="app panel" {...probe}>
+	<p class="status" data-status data-state="unknown" hidden>
+		<span class="lamp" aria-hidden="true"></span>
+		<span data-status-label>Checking…</span>
+	</p>
+	<div class="top">
+		<a class="icon" href={app.url} tabindex="-1" aria-hidden="true">
+			<Sprite name={app.sprite} size={64} />
+		</a>
+		<div>
+			<p class="kicker">{app.title}</p>
+			<h2><a href={app.url}>{app.name}</a></h2>
+		</div>
+	</div>
+	<p class="description">{app.description}</p>
+	<p class="address"><code>{host}</code></p>
+	<div class="actions">
+		<a class="btn" href={app.url}>Open {app.name}</a>
+		<button type="button" class="btn btn-quiet" data-copy={app.url}>Copy address</button>
+	</div>
+</article>
+
+<style>
+	.app {
+		display: flex;
+		flex-direction: column;
+		padding: 1.5rem;
+	}
+
+	.top {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		margin-bottom: 0.75rem;
+		padding-right: 6.5rem;
+	}
+
+	.icon {
+		display: flex;
+	}
+
+	.icon:hover :global(svg) {
+		animation: hop 0.4s steps(2) 1;
+	}
+
+	@keyframes hop {
+		50% {
+			transform: translateY(-4px);
+		}
+	}
+
+	h2 {
+		font-size: 1.6rem;
+		margin: 0;
+	}
+
+	h2 a {
+		color: var(--heading);
+		text-decoration: none;
+	}
+
+	h2 a:hover {
+		text-decoration: underline;
+	}
+
+	.description {
+		color: var(--ink);
+		font-size: 1.15rem;
+		line-height: 1.45;
+		margin-bottom: 0.5rem;
+	}
+
+	.address {
+		margin: 0 0 1rem;
+		font-size: 1rem;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: auto;
+	}
+
+	.status {
+		position: absolute;
+		top: 1rem;
+		right: 1rem;
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		margin: 0;
+		font-family: var(--ui);
+		font-size: 0.9rem;
+		color: var(--ink-soft);
+	}
+
+	.status[hidden] {
+		display: none;
+	}
+
+	.lamp {
+		width: 10px;
+		height: 10px;
+		background: var(--idle);
+		box-shadow:
+			0 -2px 0 0 var(--line),
+			0 2px 0 0 var(--line),
+			-2px 0 0 0 var(--line),
+			2px 0 0 0 var(--line);
+	}
+
+	[data-state='unknown'] .lamp {
+		animation: pulse 1s steps(1) infinite;
+	}
+
+	[data-state='up'] .lamp {
+		background: var(--ok);
+	}
+
+	[data-state='down'] .lamp {
+		background: var(--bad);
+	}
+
+	[data-state='down'] {
+		color: var(--bad);
+	}
+
+	@keyframes pulse {
+		50% {
+			opacity: 0.3;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.top {
+			padding-right: 0;
+			margin-top: 1.25rem;
+		}
+		.actions {
+			flex-direction: column;
+		}
+	}
+</style>

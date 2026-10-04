@@ -1,0 +1,98 @@
+---
+import type { Post } from '../lib/posts.ts';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	posts: Post[];
+	/** Hide the year in dates, e.g. when the list is already grouped by year. */
+	shortDates?: boolean;
+}
+
+const { posts, shortDates = false } = Astro.props;
+---
+
+<ol class="entries">
+	{
+		posts.map((post) => (
+			<li class="entry">
+				<a href={`/journal/${post.id}/`}>
+					<span class="date">
+						<FormattedDate date={post.data.pubDate} format={shortDates ? 'short' : 'long'} />
+					</span>
+					<span class="title">
+						{post.data.title}
+						{post.data.draft && <span class="draft">draft</span>}
+					</span>
+				</a>
+				<p class="description">{post.data.description}</p>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.entries {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.entry + .entry {
+		margin-top: 1.5rem;
+	}
+
+	a {
+		display: grid;
+		grid-template-columns: 7.5rem 1fr;
+		gap: 0 1rem;
+		align-items: baseline;
+		text-decoration: none;
+	}
+
+	.date {
+		font-family: var(--ui);
+		font-size: 1rem;
+		color: var(--ink-soft);
+	}
+
+	.title {
+		font-family: var(--ui);
+		font-size: 1.35rem;
+		font-weight: 600;
+		line-height: 1.25;
+		color: var(--heading);
+	}
+
+	a:hover .title {
+		color: var(--link-hover);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 4px;
+	}
+
+	.description {
+		margin: 0.25rem 0 0 8.5rem;
+		color: var(--ink-soft);
+		font-size: 1.1rem;
+	}
+
+	.draft {
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		vertical-align: 0.2em;
+		margin-left: 0.5rem;
+		padding: 0.1em 0.4em;
+		background: var(--accent);
+		color: var(--panel);
+	}
+
+	@media (max-width: 600px) {
+		a {
+			grid-template-columns: 1fr;
+		}
+		.description {
+			margin-left: 0;
+		}
+	}
+</style>

@@ -1,0 +1,134 @@
+---
+import { buildScene, SCENE_H, SCENE_W } from '../lib/scene.ts';
+
+const layers = buildScene();
+---
+
+<div class="scene">
+	<svg
+		viewBox={`0 0 ${SCENE_W} ${SCENE_H}`}
+		preserveAspectRatio="xMidYMax slice"
+		shape-rendering="crispEdges"
+		role="img"
+		aria-label="Pixel art of a castle on a hill above a meadow, with a tent and a campfire by the path."
+	>
+		{
+			layers.map(({ canvas, className, style }) => (
+				<g class={className} style={style}>
+					{canvas.paths().map(({ fill, d }) => (
+						<path fill={fill} d={d} />
+					))}
+				</g>
+			))
+		}
+	</svg>
+</div>
+
+<style>
+	.scene {
+		aspect-ratio: 5 / 2;
+		overflow: hidden;
+		background: var(--s-sky1);
+	}
+
+	svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	/* On narrow screens, show only art columns 38–170: the camp, castle, and moon. */
+	@media (max-width: 640px) {
+		.scene {
+			aspect-ratio: 132 / 80;
+		}
+		svg {
+			width: calc(200 / 132 * 100%);
+			margin-left: calc(-38 / 132 * 100%);
+		}
+	}
+
+	.twinkle {
+		animation: twinkle 3.6s steps(1) infinite;
+	}
+	.twinkle-1 {
+		animation-delay: -1.2s;
+	}
+	.twinkle-2 {
+		animation-delay: -2.4s;
+	}
+
+	@keyframes twinkle {
+		0%,
+		100% {
+			opacity: 1;
+		}
+		33% {
+			opacity: 0.3;
+		}
+		66% {
+			opacity: 0.7;
+		}
+	}
+
+	.fire-0,
+	.flag-a {
+		animation: frame-a 0.5s steps(1) infinite;
+	}
+	.fire-1,
+	.flag-b {
+		animation: frame-b 0.5s steps(1) infinite;
+	}
+	.flag-a,
+	.flag-b {
+		animation-duration: 1.2s;
+	}
+
+	@keyframes frame-a {
+		50% {
+			opacity: 0;
+		}
+	}
+	@keyframes frame-b {
+		0% {
+			opacity: 0;
+		}
+		50% {
+			opacity: 1;
+		}
+	}
+
+	.drift {
+		animation: drift 60s steps(30) infinite alternate;
+	}
+
+	@keyframes drift {
+		to {
+			transform: translateX(16px);
+		}
+	}
+
+	.firefly {
+		animation: firefly 6s steps(12) infinite;
+	}
+
+	@keyframes firefly {
+		0%,
+		100% {
+			transform: translate(0, 0);
+			opacity: 1;
+		}
+		25% {
+			transform: translate(2px, -2px);
+			opacity: 0.4;
+		}
+		50% {
+			transform: translate(4px, 0);
+			opacity: 1;
+		}
+		75% {
+			transform: translate(2px, 2px);
+			opacity: 0;
+		}
+	}
+</style>

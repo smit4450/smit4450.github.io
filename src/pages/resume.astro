@@ -1,0 +1,381 @@
+---
+import Sprite from '../components/Sprite.astro';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const stats = [
+	{ label: 'Class', value: 'Software Engineer' },
+	{ label: 'Guild', value: 'Winthrop Capital Management' },
+	{ label: 'Hometown', value: 'Indianapolis, IN' },
+];
+
+const experience = [
+	{
+		company: 'Winthrop Capital Management',
+		location: 'Carmel, IN',
+		role: 'Software Engineer',
+		period: 'June 2025 – Present',
+		bullets: [
+			'Architected Web WOMBAT, a cloud-native Angular/ASP.NET application replacing a legacy WinForms system for investment analysts and operations.',
+			'Achieved loading times up to 100× faster via database normalization, indexing, query optimization, and lightweight EF projections.',
+			'Deployed on Azure (Virtual Networks, App Services, SQL Server, App Gateway, Redis) configured via Bicep scripts; automated CI/CD with Azure Pipelines and Docker.',
+		],
+	},
+	{
+		company: 'Winthrop Capital Management',
+		location: 'Carmel, IN',
+		role: 'Software Engineering Intern',
+		period: 'May – August 2024',
+		bullets: [
+			'Refactored 100+ financial calculations into a centralized library, improving maintainability and calculation consistency.',
+			'Produced 30 UML diagrams to visualize dataflow between UI and SQL database.',
+			'Built an automated financial report to streamline government treasury bond data collection.',
+		],
+	},
+	{
+		company: 'ECELabs.io',
+		location: 'West Lafayette, IN',
+		role: 'Research Associate',
+		period: 'January – May 2024',
+		bullets: [
+			'Built hardware and software analytics dashboards providing real-time server stats and Google Analytics insights.',
+			'Identified and resolved an I/O bottleneck through performance profiling, improving system throughput under load.',
+		],
+	},
+];
+
+const skills = {
+	Languages: ['C#', 'TypeScript', 'JavaScript', 'Python', 'C', 'C++', 'SQL', 'HTML/CSS'],
+	Frameworks: ['.NET Core/Framework', 'Angular', 'Entity Framework', 'React', 'Tailwind CSS'],
+	'Cloud & DevOps': ['Azure', 'Docker', 'CI/CD Pipelines', 'Azure Bicep', 'Container Registry'],
+	Tools: ['Agile/Scrum', 'REST APIs', 'OData', 'Git', 'Clean Architecture'],
+};
+---
+
+<BaseLayout
+	title="Résumé"
+	description="Harrison Smith: software engineer specializing in full-stack development with .NET, Angular, and Azure."
+	wide
+>
+	<header class="sheet panel">
+		<div class="portrait" aria-hidden="true">
+			<Sprite name="shield" size={96} />
+		</div>
+		<div class="who">
+			<p class="kicker">Character sheet</p>
+			<h1>Harrison Smith</h1>
+			<p class="tagline">Software Engineer · Full-Stack · Cloud</p>
+			<dl class="stats">
+				{
+					stats.map(({ label, value }) => (
+						<div>
+							<dt>{label}</dt>
+							<dd>{value}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</header>
+
+	<div class="columns">
+		<div class="main-col">
+			<section aria-labelledby="summary">
+				<h2 id="summary">Summary</h2>
+				<p>
+					I'm a software engineer at Winthrop Capital Management, where I'm modernizing financial
+					workflows. Most recently I architected Web WOMBAT, a cloud-native Angular, ASP.NET, and Azure
+					application replacing a decade-old WinForms system used by investment analysts and operations.
+					I'm a Purdue Computer Engineering grad with a passion for clean architecture, developer
+					tooling, and performance decisions grounded in data.
+				</p>
+			</section>
+
+			<section aria-labelledby="experience">
+				<h2 id="experience">Experience</h2>
+				<ol class="quests">
+					{
+						experience.map((job) => (
+							<li class="quest">
+								<div class="quest-head">
+									<h3>
+										{job.role}
+										<span class="where">
+											· {job.company}, {job.location}
+										</span>
+									</h3>
+									<p class="period">{job.period}</p>
+								</div>
+								<ul>
+									{job.bullets.map((b) => (
+										<li>{b}</li>
+									))}
+								</ul>
+							</li>
+						))
+					}
+				</ol>
+			</section>
+		</div>
+
+		<aside class="side-col">
+			<section class="panel" aria-labelledby="skills">
+				<h2 id="skills">Skills</h2>
+				{
+					Object.entries(skills).map(([group, items]) => (
+						<div class="skill-group">
+							<h3>{group}</h3>
+							<ul class="tags">
+								{items.map((item) => (
+									<li class="tag">{item}</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
+			</section>
+
+			<section class="panel" aria-labelledby="education">
+				<h2 id="education">Education</h2>
+				<p class="degree">BS in Computer Engineering</p>
+				<p>
+					Purdue University, West Lafayette, IN<br />
+					May 2025 · Minor in German · GPA 3.32
+				</p>
+			</section>
+
+			<section class="panel contact" aria-labelledby="contact">
+				<h2 id="contact">Get in touch</h2>
+				<ul>
+					<li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+					<li><a href={LINKEDIN_URL}>LinkedIn</a></li>
+					<li><a href={GITHUB_URL}>GitHub</a></li>
+				</ul>
+			</section>
+		</aside>
+	</div>
+</BaseLayout>
+
+<style>
+	.sheet {
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+		padding: 2rem;
+		margin-bottom: 3rem;
+	}
+
+	.portrait {
+		display: grid;
+		place-items: center;
+		width: 8.5rem;
+		height: 8.5rem;
+		background: var(--panel-2);
+		box-shadow:
+			0 calc(var(--px) * -1) 0 0 var(--line),
+			0 var(--px) 0 0 var(--line),
+			calc(var(--px) * -1) 0 0 0 var(--line),
+			var(--px) 0 0 0 var(--line);
+		flex-shrink: 0;
+	}
+
+	.who h1 {
+		margin-bottom: 0.2rem;
+	}
+
+	.tagline {
+		font-family: var(--ui);
+		font-size: 1.2rem;
+		color: var(--ink-soft);
+		margin-bottom: 1rem;
+	}
+
+	.stats {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 2rem;
+		margin: 0;
+	}
+
+	.stats dt {
+		font-family: var(--ui);
+		font-size: 0.85rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+	}
+
+	.stats dd {
+		margin: 0;
+		font-size: 1.1rem;
+	}
+
+	.columns {
+		display: grid;
+		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+		gap: 3rem;
+		align-items: start;
+	}
+
+	section + section {
+		margin-top: 2.5rem;
+	}
+
+	.side-col section + section {
+		margin-top: 2rem;
+	}
+
+	h2 {
+		font-size: 1.5rem;
+	}
+
+	.quests {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.quest {
+		position: relative;
+		padding-left: 1.75rem;
+		padding-bottom: 1.75rem;
+		border-left: var(--px) solid var(--panel-2);
+		margin-left: 0.4rem;
+	}
+
+	.quest:last-child {
+		padding-bottom: 0;
+	}
+
+	/* Waypoint diamond on the timeline */
+	.quest::before {
+		content: '';
+		position: absolute;
+		left: calc(-0.5rem - var(--px) / 2);
+		top: 0.35rem;
+		width: 1rem;
+		height: 1rem;
+		background: var(--accent);
+		clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+	}
+
+	.quest-head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.25rem 1rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.quest h3 {
+		font-size: 1.2rem;
+		margin: 0;
+	}
+
+	.where {
+		font-family: var(--text);
+		font-size: 1.15rem;
+		font-weight: 400;
+		color: var(--ink-soft);
+	}
+
+	.period {
+		margin: 0;
+		font-family: var(--text);
+		font-variant-numeric: lining-nums;
+		font-size: 1.05rem;
+		color: var(--ink-soft);
+		white-space: nowrap;
+	}
+
+	.quest ul {
+		margin: 0;
+		padding-left: 1.2rem;
+		list-style: square;
+		font-size: 1.1rem;
+		line-height: 1.55;
+	}
+
+	.quest li::marker {
+		color: var(--accent);
+	}
+
+	.quest li + li {
+		margin-top: 0.35rem;
+	}
+
+	.skill-group + .skill-group {
+		margin-top: 1rem;
+	}
+
+	.skill-group h3 {
+		font-size: 0.95rem;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--ink-soft);
+		margin-bottom: 0.5rem;
+	}
+
+	.degree {
+		font-family: var(--ui);
+		font-weight: 600;
+		font-size: 1.15rem;
+		margin-bottom: 0.25rem;
+	}
+
+	.side-col p:last-child {
+		margin-bottom: 0;
+	}
+
+	.contact ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 1.1rem;
+	}
+
+	.contact li + li {
+		margin-top: 0.35rem;
+	}
+
+	@media (max-width: 860px) {
+		.columns {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.sheet {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 1.25rem;
+			padding: 1.5rem;
+		}
+		.portrait {
+			width: 6rem;
+			height: 6rem;
+		}
+		.portrait :global(svg) {
+			width: 64px;
+			height: 64px;
+		}
+	}
+
+	@media print {
+		.portrait,
+		.kicker {
+			display: none;
+		}
+		.columns {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
+		.quest {
+			border-left: 0;
+			padding-left: 0;
+		}
+		.quest::before {
+			display: none;
+		}
+	}
+</style>

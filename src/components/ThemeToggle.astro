@@ -1,0 +1,63 @@
+---
+import Sprite from './Sprite.astro';
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch between day and night">
+	<Sprite name="sun" size={24} class="only-day" />
+	<Sprite name="moon" size={24} class="only-night" />
+</button>
+
+<script>
+	const root = document.documentElement;
+	const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+	function sync() {
+		const label = root.dataset.theme === 'night' ? 'Switch to day' : 'Switch to night';
+		button?.setAttribute('aria-label', label);
+		if (button) button.title = label;
+	}
+
+	button?.addEventListener('click', () => {
+		const next = root.dataset.theme === 'night' ? 'day' : 'night';
+		root.dataset.theme = next;
+		try {
+			localStorage.setItem('theme', next);
+		} catch {}
+		sync();
+	});
+
+	sync();
+</script>
+
+<style>
+	.theme-toggle {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		margin: var(--px);
+		padding: 0;
+		border: 0;
+		background: #6fb5e8;
+		cursor: pointer;
+		box-shadow:
+			0 calc(var(--px) * -1) 0 0 var(--line),
+			0 var(--px) 0 0 var(--line),
+			calc(var(--px) * -1) 0 0 0 var(--line),
+			var(--px) 0 0 0 var(--line);
+	}
+
+	:global(:root[data-theme='night']) .theme-toggle {
+		background: #181425;
+	}
+
+	.theme-toggle:hover :global(svg) {
+		animation: wobble 0.6s steps(3) infinite;
+	}
+
+	@keyframes wobble {
+		50% {
+			transform: rotate(-12deg);
+		}
+	}
+</style>
