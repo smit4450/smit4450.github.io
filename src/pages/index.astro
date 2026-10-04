@@ -11,7 +11,7 @@ import type { SpriteName } from '../lib/sprites.ts';
 const latest = (await getPosts()).slice(0, 3);
 
 const greeting =
-	"Welcome, traveler! You've wandered into my little corner of the internet. I'm a software engineer by trade and a tinkerer by nature. Rest by the fire a while, read what I've been writing, or head on up to the castle for the apps.";
+	"Welcome, traveler! You've wandered into my little corner of the internet. I'm a software engineer with a lot of hobbies and personal projects. Rest by the fire a while, read what I've been writing, or check out the apps if you're an allowed user.";
 
 const appNames = new Intl.ListFormat('en', { type: 'conjunction' }).format(APPS.map((app) => app.name));
 
