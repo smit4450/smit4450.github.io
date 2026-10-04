@@ -61,7 +61,7 @@ license: MIT                       # optional
 
 ## Changing the apps page
 
-Apps are listed in `src/data/apps.ts`. Each entry has a name, URL, sprite, fantasy title, description, and a `probe`, which the status lamp uses to check whether the app is reachable from the visitor's browser:
+Apps are listed in `src/data/apps.ts`. Each entry has a name, URL, sprite, description, and a `probe`, which the status lamp uses to check whether the app is reachable from the visitor's browser:
 
 - `{ image: '/favicon.ico' }` loads a small image the app serves.
 - `{ fetch: '/System/Ping' }` requests an endpoint that allows cross-origin requests (Jellyfin does).

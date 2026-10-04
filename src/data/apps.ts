@@ -4,8 +4,6 @@ export interface App {
 	name: string;
 	url: string;
 	sprite: SpriteName;
-	/** Fantasy flavor shown above the name. */
-	title: string;
 	description: string;
 	/**
 	 * How the apps page checks whether the app is reachable, relative to `url`:
@@ -21,7 +19,6 @@ export const APPS: App[] = [
 		name: 'Jellyfin',
 		url: 'https://jellyfin.harrisonsmith.me',
 		sprite: 'orb',
-		title: 'The Scrying Orb',
 		description: 'Stream movies and TV shows from the home library.',
 		probe: { fetch: '/System/Ping' },
 	},
@@ -29,7 +26,6 @@ export const APPS: App[] = [
 		name: 'Immich',
 		url: 'https://immich.harrisonsmith.me',
 		sprite: 'chest',
-		title: 'The Memory Vault',
 		description: 'Browse and search the family photo and video collection.',
 		probe: { image: '/favicon-32.png' },
 	},
@@ -37,7 +33,6 @@ export const APPS: App[] = [
 		name: 'Seerr',
 		url: 'https://seerr.harrisonsmith.me',
 		sprite: 'well',
-		title: 'The Wishing Well',
 		description: "Request movies and shows you'd like added to Jellyfin.",
 		probe: { image: '/apple-touch-icon.png' },
 	},
@@ -45,7 +40,6 @@ export const APPS: App[] = [
 		name: 'Audiobookshelf',
 		url: 'https://audiobookshelf.harrisonsmith.me',
 		sprite: 'lute',
-		title: "The Bard's Corner",
 		description: 'Listen to audiobooks, with your place saved across devices.',
 		probe: { image: '/favicon.ico' },
 	},
@@ -53,7 +47,6 @@ export const APPS: App[] = [
 		name: 'Yamtrack',
 		url: 'https://yamtrack.harrisonsmith.me',
 		sprite: 'questlog',
-		title: 'The Quest Log',
 		description: "Keep track of the shows, movies, games, and books you're working through.",
 		probe: { image: '/static/favicon/favicon-32x32.png' },
 	},
