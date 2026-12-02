@@ -3,7 +3,6 @@ title: "Strata: A Catalog for My Fossil Collection"
 description: "A self-hosted app that gives every fossil I own a permanent number, photos, an identification history, and a printed label, with help from the Paleobiology Database."
 pubDate: 2026-11-07
 tags: ["fossils", "self-hosting"]
-draft: true
 ---
 
 My fossil collection lives in two places: on shelves, and in a folder of notes about where I've collected and how to identify what I find. **Strata** is the app that ties the two together. Every specimen gets a permanent catalog number, photos, a record of where it came from, a history of what I think it is, and a printed label with a QR code that leads back to all of it.
@@ -12,7 +11,7 @@ It runs on the TrueNAS server in my house, next to the other [apps](/apps/), as 
 
 ## Numbers first, names later
 
-The most important rule is that **every specimen gets a number, even if I don't know what it is yet**. Numbers look like `FC-00042`, they're handed out in order, and they're never reused or changed, even when an identification does. A slab with several fossils on it is `FC-00042`, and the fossils on it are `FC-00042.1`, `.2`, and so on.
+The most important rule is that every specimen gets a number, even if I don't know what it is yet. Numbers look like `FC-00042`, they're handed out in order, and they're never reused or changed, even when an identification does. A slab with several fossils on it is `FC-00042`, and the fossils on it are `FC-00042.1`, `.2`, and so on.
 
 Adding a specimen is built for a phone at the shelf. The next number is assigned when I save, I take photos with the phone's camera, pick the site, and tap "save & next". The site and shelf stay selected, so a run of specimens from the same trip goes quickly. The goal is about 30 seconds a specimen. For the photos I'd already taken, there's an inbox: import a whole folder, then tick the photos that show one specimen and give it a number.
 
@@ -42,4 +41,4 @@ A progress page counts what's left before the collection is fully cataloged: pho
 
 Everything is in one SQLite file and a folder of photos, so backing it all up means snapshotting one folder on the server. Strata can also export the whole catalog as a spreadsheet, or as Darwin Core, the standard format museums use to share specimen records. Its coordinates are rounded to about a kilometer by default, so a shared record doesn't give away exactly where a site is. Because the fields are standard, the catalog could be shared with a biodiversity database someday.
 
-Next, I'm considering a feature that suggests identifications from photos, as a second opinion and never as the final word.
+Next, I'm considering a feature that suggests identifications from photos, as a second opinion.

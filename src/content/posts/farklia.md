@@ -1,14 +1,13 @@
 ---
-title: "Farklia, a Game of Dice and Daring"
-description: "A Farkle dice game for the browser, with computer opponents that play from exact odds, a tutorial you play through, and the first pieces of a roguelike."
+title: "Farklia"
+description: "A Farkle dice game for the browser, with computer opponents that can calculate exact odds, a tutorial, and the first pieces of a potential roguelike."
 pubDate: 2026-10-20
 tags: ["games", "godot", "pixel art"]
 heroImage: ../../assets/journal/farklia/1-title.png
 heroAlt: "Farklia's title screen: an orange pixel logo over a starry night sky, a menu panel, a castle on a hill, and a campfire by a tent."
-draft: true
 ---
 
-**Farklia** is a dice game you can play right now at [farklia.harrisonsmith.me](https://farklia.harrisonsmith.me), on a phone or a computer. It's built on Farkle, the old push-your-luck game: roll six dice, set aside the ones that score, and then either roll the rest again or bank your points. Roll nothing that scores and you've farkled, and the whole turn's points are gone. First to 10,000 wins.
+**Farklia** is a dice game you can play at [farklia.harrisonsmith.me](https://farklia.harrisonsmith.me), on a phone or a computer. It's built on Farkle, the old push-your-luck game: roll six dice, set aside the ones that score, and then either roll the rest again or bank your points. Roll nothing that scores and you've farkled, and the whole turn's points are gone. First to 10,000 wins.
 
 It runs in the browser, so there's nothing to install, and your game is saved as you play. Close the tab, and Continue picks up where you left off.
 
@@ -45,7 +44,7 @@ It's made with [Godot](https://godotengine.org/), and it lays itself out for wha
 
 ## Toward a roguelike
 
-The plan is bigger than Farkle. I'd like Farklia to become a roguelike, in the spirit of Balatro and Slay the Spire, where you build up a set of items over a run. The first pieces are in **Experimental** mode, against the Knight:
+The plan is bigger than Farkle. I'd like Farklia to become a roguelike, in the spirit of Balatro, Slay the Spire, and the lesser-known Solitairica, where you build up a set of items over a run. The first pieces are in **Experimental** mode, against the Knight:
 
 - **Dice** with abilities, like the Phoenix Die, which rerolls when it would farkle, and the Jester's Die, whose 6 is wild.
 - **Talismans** that act on their own, like the Copper Coin, which adds 50 to every bank.
