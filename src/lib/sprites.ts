@@ -124,6 +124,26 @@ export const SPRITES = {
 			'................',
 		],
 	},
+	die: {
+		rows: [
+			'................',
+			'...kkkkkkkkkk...',
+			'..kppppppppppk..',
+			'.kppppppppppppk.',
+			'.kppkkppppkkppk.',
+			'.kppkkppppkkppk.',
+			'.kppppppppppppk.',
+			'.kpppppkkpppppk.',
+			'.kpppppkkpppppk.',
+			'.kppppppppppppk.',
+			'.kppkkppppkkppk.',
+			'.kppkkppppkkppk.',
+			'.kppppppppppppk.',
+			'.kttttttttttttk.',
+			'..kttttttttttk..',
+			'...kkkkkkkkkk...',
+		],
+	},
 	pouch: {
 		rows: [
 			'...kkkkk........',

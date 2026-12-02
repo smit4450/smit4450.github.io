@@ -51,6 +51,14 @@ export const APPS: App[] = [
 		probe: { image: '/static/favicon/favicon-32x32.png' },
 	},
 	{
+		name: 'Farklia',
+		url: 'https://farklia.harrisonsmith.me',
+		sprite: 'die',
+		description:
+			'A push-your-luck dice game by campfire light. Play friends on one device, or the computer.',
+		probe: { image: '/apple-touch-icon.png' },
+	},
+	{
 		name: 'Rummage',
 		url: 'https://rummage.harrisonsmith.me',
 		sprite: 'pouch',
