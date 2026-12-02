@@ -1,11 +1,10 @@
 ---
-title: "Rummage: Trading Cards with Friends"
+title: "Rummage"
 description: "A self-hosted app for trading Magic: The Gathering cards within a playgroup. Everyone imports their collection, and Rummage finds fair trades between friends."
 pubDate: 2026-10-05
 tags: ["magic the gathering", "self-hosting"]
 heroImage: ../../assets/journal/rummage/1-matches.png
 heroAlt: "Rummage's trade matches page for a demo playgroup: suggested trades with Sam and Jordan, each listing the cards you'd get and give, with prices and totals."
-draft: true
 ---
 
 Most Magic players have a binder of cards they aren't using, and a list of cards they'd like. Somewhere in their playgroup, a friend has the opposite. Finding those trades usually means flipping through each other's binders before a game and doing the math on a phone.
