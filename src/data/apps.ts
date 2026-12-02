@@ -50,4 +50,20 @@ export const APPS: App[] = [
 		description: "Keep track of the shows, movies, games, and books you're working through.",
 		probe: { image: '/static/favicon/favicon-32x32.png' },
 	},
+	{
+		name: 'Rummage',
+		url: 'https://rummage.harrisonsmith.me',
+		sprite: 'pouch',
+		description:
+			'Trade Magic: The Gathering cards with the playgroup. It finds fair swaps between your wants and theirs.',
+		probe: { image: '/favicon.svg' },
+	},
+	{
+		name: 'Strata',
+		url: 'https://strata.harrisonsmith.me',
+		sprite: 'trilobite',
+		description:
+			'My fossil collection, cataloged: every specimen numbered, photographed, identified, and labeled.',
+		probe: { image: '/favicon.ico' },
+	},
 ];

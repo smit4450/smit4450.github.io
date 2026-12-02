@@ -7,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
 	title="Apps"
-	description="Quick links to the apps Harrison hosts at home: Jellyfin, Immich, Seerr, Audiobookshelf, and Yamtrack."
+	description={`Quick links to the apps Harrison hosts at home: ${new Intl.ListFormat('en', { type: 'conjunction' }).format(APPS.map((app) => app.name))}.`}
 	wide
 >
 	<header class="page-head">
